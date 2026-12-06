@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Divo MES" />
+  <title>Divo MES - Gestione Produzione</title>
+  <link id="manifest-link" rel="manifest" />
+  <link id="apple-icon-link" rel="apple-touch-icon" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* Catene laterali animate */
+    .chain-track {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.45;
+      background-repeat: repeat-y;
+      background-size: 24px 48px;
+      animation: chainMove 3.2s linear infinite;
+    }
+    .chain-left { left: 2px; }
+    .chain-right { right: 2px; animation-direction: reverse; }
+    @keyframes chainMove {
+      from { background-position: 0 0; }
+      to { background-position: 0 48px; }
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 30px 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .menu-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    select, input, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field { margin-bottom: 10px; }
+
+    /* Varianti speciali */
+    .variants-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .variant-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .variant-chip.active {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--accent);
+      color: #fecaca;
+    }
+    .variant-del {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fca5a5;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .add-variant-box {
+      display: grid;
+      grid-template-columns: 1fr 76px 40px;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-green { background: #16a34a; }
+    .btn-sm { padding: 8px 10px; font-size: 13px; }
+
+    /* Riepilogo Tempo */
+    .total-box {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .total-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f87171;
+    }
+
+    /* Storico Log */
+    .log-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(59,130,246,0.2);
+      color: #93c5fd;
+    }
+    .badge.anomalia {
+      background: rgba(239,68,68,0.2);
+      color: #fca5a5;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="chain-track chain-left" id="chainLeft"></div>
+  <div class="chain-track chain-right" id="chainRight"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand-wrap">
+        <!-- Logo SVG Divo corsivo con linea sottostante -->
+        <svg width="112" height="44" viewBox="0 0 220 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Divo">
+          <path d="M36 16 C32 34, 27 52, 23 68" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M18 22 C44 15, 76 20, 74 42 C72 62, 42 68, 16 67" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M93 36 C91 46, 89 56, 88 65" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round"/>
+          <circle cx="96" cy="23" r="3.4" fill="#ef4444"/>
+          <path d="M110 37 L119 64 L137 37" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M164 36 C149 36, 141 47, 143 57 C145 66, 159 67, 170 59 C180 51, 179 36, 164 36 Z" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M14 76 L186 76" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="subtitle">Reparto Paranchi · MES</div>
+        </div>
+      </div>
+      <button class="menu-btn" onclick="openModal()" title="Menu e Backup">≡</button>
+    </header>
+
+    <!-- Calcolo Tempo Totale & Varianti Speciali -->
+    <div class="card">
+      <div class="card-title">
+        <span>Tempo Totale &amp; Varianti</span>
+        <span id="baseTimeLabel" style="color:#93c5fd;">Base: 35 min/pz</span>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Modello Paranco</label>
+          <select id="modelSelect" onchange="updateCalculation()">
+            <option value="Divo 1|35">Divo 1 (35m)</option>
+            <option value="Divo 2|45">Divo 2 (45m)</option>
+            <option value="Divo 2 Compact|42">Divo 2 Compact (42m)</option>
+            <option value="Divo 3|55">Divo 3 (55m)</option>
+            <option value="Divo 4|70">Divo 4 (70m)</option>
+            <option value="Divo 4 2 Ton.|85">Divo 4 2 Ton. (85m)</option>
+            <option value="C1|50">C1 (50m)</option>
+            <option value="Serie Speciale|90">Serie Speciale (90m)</option>
+          </select>
+        </div>
+        <div>
+          <label>Quantità (pz)</label>
+          <input type="number" id="qtyInput" value="1" min="1" oninput="updateCalculation()" />
+        </div>
+      </div>
+
+      <label>Varianti Speciali (tocca per attivare/disattivare)</label>
+      <div class="variants-list" id="variantsList"></div>
+
+      <div class="add-variant-box">
+        <input type="text" id="newVarName" placeholder="Nuova variante (es. Freno doppio)" />
+        <input type="number" id="newVarMin" placeholder="+min" />
+        <button class="btn btn-sm" onclick="addVariant()" title="Aggiungi variante">+</button>
+      </div>
+
+      <div class="total-box">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">Tempo Totale Stimato</div>
+          <div style="font-size:12px;color:#cbd5e1;" id="breakdownText">1 pz × 35 min</div>
+        </div>
+        <div class="total-val" id="totalTimeDisplay">0h 35m</div>
+      </div>
+    </div>
+
+    <!-- Registrazione Fase MES / Anomalia -->
+    <div class="card">
+      <div class="card-title"><span>Registrazione MES / Anomalia</span></div>
+
+      <div class="row-2">
+        <div>
+          <label>Fase MES</label>
+          <select id="phaseSelect">
+            <option value="Assemblaggio meccanico">Assemblaggio meccanico</option>
+            <option value="Preparazione materiale paranchi">Preparazione materiale paranchi</option>
+            <option value="Collaudo / Cablaggio">Collaudo / Cablaggio</option>
+          </select>
+        </div>
+        <div>
+          <label>Tipo Voce</label>
+          <select id="typeSelect">
+            <option value="Produzione">Produzione / Tempi</option>
+            <option value="Anomalia">Anomalia Paranchi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nota / Dettaglio Operativo</label>
+        <textarea id="noteInput" rows="2" placeholder="Es. Rotori da passare su Divo 1 / calcolo tempi ordine..."></textarea>
+      </div>
+
+      <button class="btn" onclick="saveEntry()">Salva Registrazione</button>
+    </div>
+
+    <!-- Storico -->
+    <div class="card">
+      <div class="card-title">
+        <span>Storico Registrazioni (<span id="logCount">0</span>)</span>
+        <button class="btn-secondary btn-sm" style="width:auto;padding:4px 8px;font-size:11px;" onclick="copySummary()">Copia Riepilogo</button>
+      </div>
+      <div id="logList"></div>
+    </div>
+  </div>
+
+  <!-- Modal Backup & Installazione -->
+  <div class="modal-backdrop" id="menuModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <strong style="font-size:16px;">Backup JSON &amp; App</strong>
+        <button class="btn-secondary btn-sm" style="width:auto;" onclick="closeModal()">Chiudi</button>
+      </div>
+
+      <div id="installSection" style="margin-bottom:14px;">
+        <button class="btn btn-green" id="installBtn" onclick="triggerInstall()">Installa App sul Cellulare</button>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">
+          Su Android: menu <b>⋮ → Installa app / Aggiungi a schermata Home</b>.<br/>
+          Su iPhone: <b>Condividi → Aggiungi alla schermata Home</b>.
+        </div>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
+
+      <label>Esporta Backup (JSON)</label>
+      <div class="row-2">
+        <button class="btn btn-secondary btn-sm" onclick="copyJsonBackup()">Copia Backup JSON</button>
+        <button class="btn btn-secondary btn-sm" onclick="downloadJsonBackup()">Scarica File JSON</button>
+      </div>
+
+      <label style="margin-top:10px;">Ripristina da Testo JSON</label>
+      <textarea id="restoreJsonInput" rows="3" placeholder="Incolla qui il testo JSON salvato..."></textarea>
+      <button class="btn btn-sm" style="margin-top:8px;" onclick="restoreFromText()">Ripristina Dati</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Catene SVG inline
+    const chainSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="48" viewBox="0 0 24 48">
+      <rect x="7" y="2" width="10" height="20" rx="5" fill="none" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="12" y1="16" x2="12" y2="32" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="7" y="26" width="10" height="20" rx="5" fill="none" stroke="#94a3b8" stroke-width="3"/>
+    </svg>`);
+    document.getElementById('chainLeft').style.backgroundImage = `url("data:image/svg+xml,${chainSvg}")`;
+    document.getElementById('chainRight').style.backgroundImage = `url("data:image/svg+xml,${chainSvg}")`;
+
+    // PWA Manifest & Icona dinamica Divo
+    const appIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="110" fill="#0f172a"/>
+      <g transform="translate(46, 155) scale(1.9)">
+        <path d="M36 16 C32 34, 27 52, 23 68" stroke="#ef4444" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M18 22 C44 15, 76 20, 74 42 C72 62, 42 68, 16 67" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M93 36 C91 46, 89 56, 88 65" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="23" r="3.8" fill="#ef4444"/>
+        <path d="M110 37 L119 64 L137 37" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M164 36 C149 36, 141 47, 143 57 C145 66, 159 67, 170 59 C180 51, 179 36, 164 36 Z" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <path d="M14 76 L186 76" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(appIconSvg);
+    document.getElementById('apple-icon-link').href = iconUrl;
+
+    const manifest = {
+      name: 'Divo MES Produzione',
+      short_name: 'Divo MES',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#0f172a',
+      theme_color: '#0f172a',
+      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+    };
+    document.getElementById('manifest-link').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+
+    // Stato persistente
+    const STORAGE_KEY = 'divo_mes_pwa_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      variants: [
+        { id: 'v1', name: 'Finecorsa', minutes: 10, active: false },
+        { id: 'v2', name: 'Radiocomando', minutes: 15, active: false },
+        { id: 'v3', name: 'Carrello elettrico', minutes: 20, active: false }
+      ],
+      logs: []
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function renderVariants() {
+      const box = document.getElementById('variantsList');
+      box.innerHTML = '';
+      state.variants.forEach((v) => {
+        const chip = document.createElement('div');
+        chip.className = 'variant-chip' + (v.active ? ' active' : '');
+        chip.onclick = (e) => {
+          if (e.target.classList.contains('variant-del')) return;
+          v.active = !v.active;
+          saveState();
+          renderVariants();
+          updateCalculation();
+        };
+        chip.innerHTML = `<span>${v.name} (<b>+${v.minutes}m</b>)</span><button class="variant-del" title="Elimina" onclick="deleteVariant('${v.id}')">✕</button>`;
+        box.appendChild(chip);
+      });
+    }
+
+    function addVariant() {
+      const nameEl = document.getElementById('newVarName');
+      const minEl = document.getElementById('newVarMin');
+      const name = nameEl.value.trim();
+      const minutes = parseInt(minEl.value, 10);
+      if (!name || isNaN(minutes)) {
+        showToast('Inserisci nome e minuti');
+        return;
+      }
+      state.variants.push({ id: 'v_' + Date.now(), name, minutes, active: true });
+      nameEl.value = '';
+      minEl.value = '';
+      saveState();
+      renderVariants();
+      updateCalculation();
+      showToast('Variante salvata');
+    }
+
+    function deleteVariant(id) {
+      state.variants = state.variants.filter(v => v.id !== id);
+      saveState();
+      renderVariants();
+      updateCalculation();
+    }
+
+    function updateCalculation() {
+      const [model, baseStr] = document.getElementById('modelSelect').value.split('|');
+      const base = parseInt(baseStr, 10);
+      const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
+      const activeVars = state.variants.filter(v => v.active);
+      const varSum = activeVars.reduce((acc, v) => acc + v.minutes, 0);
+      const unitMin = base + varSum;
+      const totalMin = unitMin * qty;
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+
+      document.getElementById('baseTimeLabel').textContent = `Base: ${base} min/pz`;
+      document.getElementById('totalTimeDisplay').textContent = `${h}h ${String(m).padStart(2, '0')}m`;
+      document.getElementById('breakdownText').textContent = `${qty} pz × (${base}${varSum ? ' + ' + varSum : ''} min) = ${totalMin} min`;
+    }
+
+    function saveEntry() {
+      const [model] = document.getElementById('modelSelect').value.split('|');
+      const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
+      const phase = document.getElementById('phaseSelect').value;
+      const type = document.getElementById('typeSelect').value;
+      const note = document.getElementById('noteInput').value.trim();
+      const total = document.getElementById('totalTimeDisplay').textContent;
+      const activeVars = state.variants.filter(v => v.active).map(v => v.name);
+
+      state.logs.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        model,
+        qty,
+        phase,
+        type,
+        note,
+        total,
+        variants: activeVars
+      });
+      document.getElementById('noteInput').value = '';
+      saveState();
+      renderLogs();
+      showToast('Voce salvata');
+    }
+
+    function deleteLog(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState();
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const list = document.getElementById('logList');
+      document.getElementById('logCount').textContent = state.logs.length;
+      if (!state.logs.length) {
+        list.innerHTML = '<div style="font-size:13px;color:var(--muted);">Nessuna registrazione salvata.</div>';
+        return;
+      }
+      list.innerHTML = state.logs.map(l => `
+        <div class="log-item">
+          <div class="log-head">
+            <div>
+              <span class="badge ${l.type === 'Anomalia' ? 'anomalia' : ''}">${l.type}</span>
+              <strong style="margin-left:6px;">${l.model} (×${l.qty})</strong>
+            </div>
+            <button class="variant-del" onclick="deleteLog(${l.id})">✕</button>
+          </div>
+          <div style="color:#cbd5e1;font-size:12px;">Fase: <b>${l.phase}</b> · Tempo: <b>${l.total}</b> · ${l.date}</div>
+          ${l.variants && l.variants.length ? `<div style="color:#fca5a5;font-size:11px;margin-top:2px;">Varianti: ${l.variants.join(', ')}</div>` : ''}
+          ${l.note ? `<div style="margin-top:4px;color:#f8fafc;">${l.note}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function copySummary() {
+      if (!state.logs.length) return showToast('Nessun dato da copiare');
+      const txt = state.logs.map(l => `[${l.date}] ${l.type.toUpperCase()} | ${l.phase} | ${l.model} x${l.qty} (${l.total})${l.note ? ' - ' + l.note : ''}`).join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Riepilogo copiato!'));
+    }
+
+    function openModal() { document.getElementById('menuModal').classList.add('open'); }
+    function closeModal() { document.getElementById('menuModal').classList.remove('open'); }
+
+    function copyJsonBackup() {
+      navigator.clipboard.writeText(JSON.stringify(state, null, 2)).then(() => showToast('JSON copiato negli appunti!'));
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `backup_mes_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function restoreFromText() {
+      try {
+        const parsed = JSON.parse(document.getElementById('restoreJsonInput').value);
+        if (!parsed || typeof parsed !== 'object') throw new Error();
+        state = {
+          variants: Array.isArray(parsed.variants) ? parsed.variants : state.variants,
+          logs: Array.isArray(parsed.logs) ? parsed.logs : state.logs
+        };
+        saveState();
+        renderVariants();
+        updateCalculation();
+        renderLogs();
+        closeModal();
+        showToast('Backup ripristinato!');
+      } catch {
+        showToast('JSON non valido');
+      }
+    }
+
+    // Prompt installazione PWA
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        showToast('Usa il menu del browser: Aggiungi a schermata Home');
+      }
+    }
+
+    renderVariants();
+    updateCalculation();
+    renderLogs();
+  </script>
+</body>
+</html>
