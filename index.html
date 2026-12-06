@@ -1,684 +1,2684 @@
+```html
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="googlebot" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Divo MES" />
-  <title>Divo MES - Gestione Produzione</title>
-  <link id="manifest-link" rel="manifest" />
-  <link id="apple-icon-link" rel="apple-touch-icon" />
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --blue: #3b82f6;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding-bottom: 40px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DIVO">
+    <title>DIVO Produzione — App Mobile Paranchi</title>
+    <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Palette Deep Black (#050505 / #0d0d0f) e tipografia Inter */
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
 
-    /* Catene laterali animate */
-    .chain-track {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 24px;
-      pointer-events: none;
-      z-index: 5;
-      opacity: 0.45;
-      background-repeat: repeat-y;
-      background-size: 24px 48px;
-      animation: chainMove 3.2s linear infinite;
-    }
-    .chain-left { left: 2px; }
-    .chain-right { right: 2px; animation-direction: reverse; }
-    @keyframes chainMove {
-      from { background-position: 0 0; }
-      to { background-position: 0 48px; }
-    }
+        .divo-surface {
+            background-color: #0d0d0f;
+        }
 
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 30px 24px;
-      position: relative;
-      z-index: 10;
-    }
+        /* Evidenziazione durante il trascinamento della scheda */
+        .dragging-active {
+            opacity: 0.65;
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+        }
 
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .subtitle {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .menu-btn {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      width: 40px;
-      height: 40px;
-      font-size: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+        .drag-over-target {
+            border-top: 2px solid #f4f4f5 !important;
+        }
 
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-    }
-    .card-title {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin: 0 0 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+        /* Catena metallica zincata tridimensionale lungo i fianchi */
+        .divo-chain-track {
+            position: relative;
+            width: 28px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            padding: 0;
+        }
 
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-    select, input, textarea {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 15px;
-      outline: none;
-    }
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .field { margin-bottom: 10px; }
+        .divo-chain-link {
+            width: 16px;
+            height: 28px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            position: relative;
+            margin-top: -7px;
+            background: linear-gradient(115deg, #f8fafc 0%, #cbd5e1 28%, #64748b 56%, #e2e8f0 78%, #334155 100%);
+            box-shadow:
+                inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.85),
+                inset -1.5px -2px 3px rgba(15, 23, 42, 0.85),
+                0 3px 6px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(226, 232, 240, 0.55);
+        }
 
-    /* Varianti speciali */
-    .variants-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .variant-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 13px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .variant-chip.active {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: var(--accent);
-      color: #fecaca;
-    }
-    .variant-del {
-      background: rgba(255,255,255,0.12);
-      border: none;
-      color: #fca5a5;
-      border-radius: 50%;
-      width: 18px;
-      height: 18px;
-      font-size: 11px;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-    .add-variant-box {
-      display: grid;
-      grid-template-columns: 1fr 76px 40px;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-secondary {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn-green { background: #16a34a; }
-    .btn-sm { padding: 8px 10px; font-size: 13px; }
+        .divo-chain-link:first-child {
+            margin-top: 0;
+        }
 
-    /* Riepilogo Tempo */
-    .total-box {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .total-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: #f87171;
-    }
+        .divo-chain-link::after {
+            content: '';
+            position: absolute;
+            inset: 4px 3.5px;
+            border-radius: 999px;
+            background: #050505;
+            box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.95);
+        }
 
-    /* Storico Log */
-    .log-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-    .log-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    .badge {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: rgba(59,130,246,0.2);
-      color: #93c5fd;
-    }
-    .badge.anomalia {
-      background: rgba(239,68,68,0.2);
-      color: #fca5a5;
-    }
+        .divo-chain-link--cross {
+            width: 11px;
+            height: 26px;
+            z-index: 2;
+            background: linear-gradient(90deg, #475569 0%, #f1f5f9 45%, #94a3b8 72%, #1e293b 100%);
+            box-shadow:
+                0 2px 5px rgba(0, 0, 0, 0.9),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(241, 245, 249, 0.65);
+        }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      width: 100%;
-      max-width: 460px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #16a34a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 100;
-      display: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-    }
-  </style>
+        .divo-chain-link--cross::after {
+            inset: 4px 2.5px;
+        }
+
+        /* Animazione continua: catena sinistra verso il basso, catena destra verso l'alto */
+        @keyframes divoChainMoveDown {
+            0% {
+                transform: translate3d(0, -42px, 0);
+            }
+            100% {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes divoChainMoveUp {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(0, -42px, 0);
+            }
+        }
+
+        #divo-chain-left {
+            will-change: transform;
+            animation: divoChainMoveDown 1.1s linear infinite;
+        }
+
+        #divo-chain-right {
+            will-change: transform;
+            animation: divoChainMoveUp 1.1s linear infinite;
+        }
+    </style>
 </head>
-<body>
-  <div class="chain-track chain-left" id="chainLeft"></div>
-  <div class="chain-track chain-right" id="chainRight"></div>
+<body class="min-h-screen bg-[#050505] text-zinc-100 flex flex-col">
 
-  <div class="container">
-    <header>
-      <div class="brand-wrap">
-        <!-- Logo SVG Divo corsivo con linea sottostante -->
-        <svg width="112" height="44" viewBox="0 0 220 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Divo">
-          <path d="M36 16 C32 34, 27 52, 23 68" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M18 22 C44 15, 76 20, 74 42 C72 62, 42 68, 16 67" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M93 36 C91 46, 89 56, 88 65" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round"/>
-          <circle cx="96" cy="23" r="3.4" fill="#ef4444"/>
-          <path d="M110 37 L119 64 L137 37" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M164 36 C149 36, 141 47, 143 57 C145 66, 159 67, 170 59 C180 51, 179 36, 164 36 Z" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M14 76 L186 76" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <div>
-          <div class="subtitle">Reparto Paranchi · MES</div>
+    <!-- INTESTAZIONE SCORREVOLE CON MENU LATERALE E TITOLO CENTRATO -->
+    <header class="w-full divo-surface border-b border-zinc-800 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between relative">
+            <button id="btn-menu-toggle" type="button" aria-label="Apri menu"
+                class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-100 border border-zinc-700 transition">
+                <span class="text-lg font-bold leading-none">≡</span>
+            </button>
+
+            <h1 aria-label="Divo" class="flex items-center justify-center select-none">
+                <!-- Logo vettoriale Divo nello stile corsivo del paranco -->
+                <svg class="h-9 sm:h-10 w-auto overflow-visible" viewBox="0 0 260 95" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Divo">
+                    <!-- Lettera D corsiva stilizzata -->
+                    <path d="M 38 14 L 22 72" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M 22 16 C 56 20, 96 32, 95 49 C 94 64, 52 67, 13 67" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Lettera i + puntino inclinato -->
+                    <path d="M 116 37 L 111 65" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round"/>
+                    <ellipse cx="121" cy="21" rx="4.2" ry="2.7" transform="rotate(-24 121 21)" fill="#E51C23"/>
+                    <!-- Lettera v corsiva fluida -->
+                    <path d="M 135 37 C 138 48, 143 61, 148 65 C 155 61, 169 44, 177 32" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Lettera o ovale inclinata -->
+                    <path d="M 213 33 C 194 33, 183 45, 185 56 C 187 66, 204 67, 221 59 C 236 51, 237 34, 213 33 Z" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Linea orizzontale sottostante come sul motore -->
+                    <line x1="14" y1="81" x2="202" y2="81" stroke="#E51C23" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+            </h1>
+
+            <div class="w-10"></div>
         </div>
-      </div>
-      <button class="menu-btn" onclick="openModal()" title="Menu e Backup">≡</button>
+
+        <!-- Menu comandi e backup -->
+        <nav id="nav-drawer" class="hidden divo-surface border-t border-zinc-800">
+            <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap gap-2">
+                <button id="menu-install-app" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition">
+                    Installa App sul Cellulare
+                </button>
+                <button id="menu-export-csv" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-sm font-semibold border border-zinc-700 transition">
+                    Esporta CSV
+                </button>
+                <button id="menu-copy-summary" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-sm font-semibold border border-zinc-700 transition">
+                    Copia Riepilogo
+                </button>
+                <button id="menu-export-json" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-sm font-semibold border border-zinc-700 transition">
+                    Backup JSON
+                </button>
+                <button id="menu-import-json-btn" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-sm font-semibold border border-zinc-700 transition">
+                    Ripristina JSON
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <!-- Calcolo Tempo Totale & Varianti Speciali -->
-    <div class="card">
-      <div class="card-title">
-        <span>Tempo Totale &amp; Varianti</span>
-        <span id="baseTimeLabel" style="color:#93c5fd;">Base: 35 min/pz</span>
-      </div>
+    <!-- CONTENITORE CENTRALE CON CATENE ZINCATE SUI FIANCHI -->
+    <div class="flex-1 w-full flex justify-between items-stretch">
+        <aside aria-hidden="true" class="flex w-7 sm:w-9 shrink-0 justify-center select-none pointer-events-none border-r border-zinc-900">
+            <div id="divo-chain-left" class="divo-chain-track"></div>
+        </aside>
 
-      <div class="row-2">
-        <div>
-          <label>Modello Paranco</label>
-          <select id="modelSelect" onchange="updateCalculation()">
-            <option value="Divo 1|35">Divo 1 (35m)</option>
-            <option value="Divo 2|45">Divo 2 (45m)</option>
-            <option value="Divo 2 Compact|42">Divo 2 Compact (42m)</option>
-            <option value="Divo 3|55">Divo 3 (55m)</option>
-            <option value="Divo 4|70">Divo 4 (70m)</option>
-            <option value="Divo 4 2 Ton.|85">Divo 4 2 Ton. (85m)</option>
-            <option value="C1|50">C1 (50m)</option>
-            <option value="Serie Speciale|90">Serie Speciale (90m)</option>
-          </select>
-        </div>
-        <div>
-          <label>Quantità (pz)</label>
-          <input type="number" id="qtyInput" value="1" min="1" oninput="updateCalculation()" />
-        </div>
-      </div>
+        <main class="w-full min-w-0 max-w-5xl mx-auto px-3 sm:px-6 py-4 space-y-5">
 
-      <label>Varianti Speciali (tocca per attivare/disattivare)</label>
-      <div class="variants-list" id="variantsList"></div>
+            <!-- GRIGLIA SUPERIORE 2x2 SINCRONIZZATA ALLA MACCHINA SELEZIONATA -->
+            <section aria-label="Riquadri principali" class="grid grid-cols-2 gap-2.5 sm:gap-4">
+                <!-- 1. Seleziona paranco -->
+                <button id="card-machines" type="button"
+                    class="text-left p-3.5 sm:p-5 rounded-2xl divo-surface hover:bg-zinc-900 active:scale-[0.99] border border-zinc-800 transition flex flex-col justify-between min-h-[124px] min-w-0">
+                    <span class="text-sm sm:text-base font-bold text-zinc-100 leading-snug">
+                        Seleziona paranco
+                    </span>
+                    <div class="mt-3 min-w-0">
+                        <div id="badge-machines-count" class="text-2xl sm:text-3xl font-black text-zinc-100">
+                            9
+                        </div>
+                        <div id="label-selected-machine-card" class="text-xs font-semibold text-zinc-400 mt-0.5 break-words">
+                            Divo 1
+                        </div>
+                    </div>
+                </button>
 
-      <div class="add-variant-box">
-        <input type="text" id="newVarName" placeholder="Nuova variante (es. Freno doppio)" />
-        <input type="number" id="newVarMin" placeholder="+min" />
-        <button class="btn btn-sm" onclick="addVariant()" title="Aggiungi variante">+</button>
-      </div>
+                <!-- 2. Fasi lavorazione mes -->
+                <button id="card-phases" type="button"
+                    class="text-left p-3.5 sm:p-5 rounded-2xl divo-surface hover:bg-zinc-900 active:scale-[0.99] border border-zinc-800 transition flex flex-col justify-between min-h-[124px] min-w-0">
+                    <span class="text-sm sm:text-base font-bold text-zinc-100 leading-snug">
+                        Fasi lavorazione mes
+                    </span>
+                    <div class="mt-3 min-w-0">
+                        <div id="badge-phases-count" class="text-2xl sm:text-3xl font-black text-zinc-100">
+                            9
+                        </div>
+                        <div id="label-selected-machine-phases" class="text-xs font-semibold text-zinc-400 mt-0.5 break-words">
+                            Divo 1
+                        </div>
+                    </div>
+                </button>
 
-      <div class="total-box">
-        <div>
-          <div style="font-size:12px;color:var(--muted);">Tempo Totale Stimato</div>
-          <div style="font-size:12px;color:#cbd5e1;" id="breakdownText">1 pz × 35 min</div>
-        </div>
-        <div class="total-val" id="totalTimeDisplay">0h 35m</div>
-      </div>
+                <!-- 3. Tempo Totale -->
+                <div id="card-total-time"
+                    class="p-3.5 sm:p-5 rounded-2xl divo-surface hover:bg-zinc-900/70 border border-zinc-800 transition flex flex-col justify-between min-h-[124px] gap-2 cursor-pointer min-w-0">
+                    <span class="text-sm sm:text-base font-bold text-zinc-100 leading-snug">
+                        Tempo Totale
+                    </span>
+                    <div id="machine-total-time" class="text-lg sm:text-2xl font-black text-zinc-100 break-words">
+                        0 min
+                    </div>
+                    <div id="label-selected-machine-time" class="text-xs font-semibold text-zinc-400 leading-snug break-words"></div>
+                    <div id="total-time-extras-badge" class="hidden text-[11px] font-bold text-sky-300 bg-sky-500/15 border border-sky-500/40 rounded-lg px-2 py-1 leading-snug break-words"></div>
+                    <div id="total-time-cover-notice" class="hidden text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/40 rounded-lg px-2 py-1 leading-snug break-words"></div>
+                </div>
+
+                <!-- 4. Anomalie -->
+                <div id="card-anomalies"
+                    class="p-3.5 sm:p-5 rounded-2xl divo-surface hover:bg-zinc-900/70 border border-zinc-800 transition flex flex-col justify-between min-h-[124px] gap-2 cursor-pointer min-w-0">
+                    <span class="text-sm sm:text-base font-bold text-zinc-100 leading-snug">
+                        Anomalie
+                    </span>
+                    <div id="badge-anomalies-count" class="text-2xl sm:text-3xl font-black text-red-500">
+                        0
+                    </div>
+                    <div id="label-selected-machine-anomalies" class="text-xs font-semibold text-zinc-400 leading-snug break-words"></div>
+                </div>
+            </section>
+
+            <!-- PANNELLO CRONOMETRO INTEGRATO (CONTATORE SOTTO L'ETICHETTA) -->
+            <section aria-label="Cronometro" class="rounded-2xl divo-surface border border-zinc-800 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex flex-col gap-1 min-w-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                        Cronometro
+                    </span>
+                    <div id="stopwatch-display" class="text-lg sm:text-xl font-black text-zinc-100 tabular-nums">
+                        00:00:00
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-sw-start" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold transition">
+                        Avvia
+                    </button>
+                    <button id="btn-sw-pause" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-xs sm:text-sm font-bold border border-zinc-700 transition">
+                        Pausa
+                    </button>
+                    <button id="btn-sw-reset" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-xs sm:text-sm font-bold border border-zinc-700 transition">
+                        Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANNELLO MODIFICA TEMPISTICA -->
+            <section aria-label="Modifica tempistica" class="rounded-2xl divo-surface border border-zinc-800 p-3.5 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-zinc-100">
+                            Modifica tempistica
+                        </h2>
+                        <p id="phase-panel-machine-name" class="text-xs sm:text-sm text-zinc-400 break-words">
+                            Preparazione materiali — Seleziona una macchina per modificare i tempi
+                        </p>
+                    </div>
+                    <div class="flex flex-col items-start sm:items-end gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label for="input-machine-quantity" class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                                Quantità
+                            </label>
+                            <div class="flex items-center gap-1">
+                                <button id="btn-qty-minus" type="button" aria-label="Diminuisci quantità"
+                                    class="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-black border border-zinc-700 transition">-</button>
+                                <input id="input-machine-quantity" type="number" min="1" step="1" value="1"
+                                    class="w-16 h-8 text-center rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-extrabold focus:outline-none focus:border-red-500">
+                                <button id="btn-qty-plus" type="button" aria-label="Aumenta quantità"
+                                    class="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-black border border-zinc-700 transition">+</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="btn-open-phase-list-modal" type="button"
+                                class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-600 transition">
+                                Lista fasi
+                            </button>
+                            <button id="btn-reset-machine-phases" type="button"
+                                class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold border border-zinc-700 transition">
+                                Azzera fasi macchina
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="phase-times-list" class="hidden space-y-2.5"></div>
+            </section>
+
+            <!-- SCHEDE MACCHINE IN BASSO CON RIORDINO TRAMITE PRESSIONE PROLUNGATA / TRASCINAMENTO -->
+            <section aria-label="Elenco schede macchine" class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-base sm:text-lg font-extrabold text-zinc-100">
+                        Schede Macchine
+                    </h2>
+                    <span class="text-xs text-zinc-400">
+                        Tieni premuto e trascina per ordinare
+                    </span>
+                </div>
+                <div id="machine-cards-list" class="space-y-3"></div>
+            </section>
+        </main>
+
+        <aside aria-hidden="true" class="flex w-7 sm:w-9 shrink-0 justify-center select-none pointer-events-none border-l border-zinc-900">
+            <div id="divo-chain-right" class="divo-chain-track"></div>
+        </aside>
     </div>
 
-    <!-- Registrazione Fase MES / Anomalia -->
-    <div class="card">
-      <div class="card-title"><span>Registrazione MES / Anomalia</span></div>
-
-      <div class="row-2">
-        <div>
-          <label>Fase MES</label>
-          <select id="phaseSelect">
-            <option value="Assemblaggio meccanico">Assemblaggio meccanico</option>
-            <option value="Preparazione materiale paranchi">Preparazione materiale paranchi</option>
-            <option value="Collaudo / Cablaggio">Collaudo / Cablaggio</option>
-          </select>
-        </div>
-        <div>
-          <label>Tipo Voce</label>
-          <select id="typeSelect">
-            <option value="Produzione">Produzione / Tempi</option>
-            <option value="Anomalia">Anomalia Paranchi</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Nota / Dettaglio Operativo</label>
-        <textarea id="noteInput" rows="2" placeholder="Es. Rotori da passare su Divo 1 / calcolo tempi ordine..."></textarea>
-      </div>
-
-      <button class="btn" onclick="saveEntry()">Salva Registrazione</button>
-    </div>
-
-    <!-- Storico -->
-    <div class="card">
-      <div class="card-title">
-        <span>Storico Registrazioni (<span id="logCount">0</span>)</span>
-        <button class="btn-secondary btn-sm" style="width:auto;padding:4px 8px;font-size:11px;" onclick="copySummary()">Copia Riepilogo</button>
-      </div>
-      <div id="logList"></div>
-    </div>
-  </div>
-
-  <!-- Modal Backup & Installazione -->
-  <div class="modal-backdrop" id="menuModal" onclick="if(event.target===this)closeModal()">
-    <div class="modal">
-      <div class="modal-header">
-        <strong style="font-size:16px;">Backup JSON &amp; App</strong>
-        <button class="btn-secondary btn-sm" style="width:auto;" onclick="closeModal()">Chiudi</button>
-      </div>
-
-      <div id="installSection" style="margin-bottom:14px;">
-        <button class="btn btn-green" id="installBtn" onclick="triggerInstall()">Installa App sul Cellulare</button>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px;">
-          Su Android: menu <b>⋮ → Installa app / Aggiungi a schermata Home</b>.<br/>
-          Su iPhone: <b>Condividi → Aggiungi alla schermata Home</b>.
-        </div>
-      </div>
-
-      <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
-
-      <label>Esporta Backup (JSON)</label>
-      <div class="row-2">
-        <button class="btn btn-secondary btn-sm" onclick="copyJsonBackup()">Copia Backup JSON</button>
-        <button class="btn btn-secondary btn-sm" onclick="downloadJsonBackup()">Scarica File JSON</button>
-      </div>
-
-      <label style="margin-top:10px;">Ripristina da Testo JSON</label>
-      <textarea id="restoreJsonInput" rows="3" placeholder="Incolla qui il testo JSON salvato..."></textarea>
-      <button class="btn btn-sm" style="margin-top:8px;" onclick="restoreFromText()">Ripristina Dati</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // Catene SVG inline
-    const chainSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="48" viewBox="0 0 24 48">
-      <rect x="7" y="2" width="10" height="20" rx="5" fill="none" stroke="#94a3b8" stroke-width="3"/>
-      <line x1="12" y1="16" x2="12" y2="32" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
-      <rect x="7" y="26" width="10" height="20" rx="5" fill="none" stroke="#94a3b8" stroke-width="3"/>
-    </svg>`);
-    document.getElementById('chainLeft').style.backgroundImage = `url("data:image/svg+xml,${chainSvg}")`;
-    document.getElementById('chainRight').style.backgroundImage = `url("data:image/svg+xml,${chainSvg}")`;
-
-    // PWA Manifest & Icona dinamica Divo
-    const appIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-      <rect width="512" height="512" rx="110" fill="#0f172a"/>
-      <g transform="translate(46, 155) scale(1.9)">
-        <path d="M36 16 C32 34, 27 52, 23 68" stroke="#ef4444" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <path d="M18 22 C44 15, 76 20, 74 42 C72 62, 42 68, 16 67" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M93 36 C91 46, 89 56, 88 65" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-        <circle cx="96" cy="23" r="3.8" fill="#ef4444"/>
-        <path d="M110 37 L119 64 L137 37" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M164 36 C149 36, 141 47, 143 57 C145 66, 159 67, 170 59 C180 51, 179 36, 164 36 Z" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-        <path d="M14 76 L186 76" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
-      </g>
-    </svg>`;
-    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(appIconSvg);
-    document.getElementById('apple-icon-link').href = iconUrl;
-
-    const manifest = {
-      name: 'Divo MES Produzione',
-      short_name: 'Divo MES',
-      start_url: '.',
-      display: 'standalone',
-      background_color: '#0f172a',
-      theme_color: '#0f172a',
-      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
-    };
-    document.getElementById('manifest-link').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-
-    // Stato persistente
-    const STORAGE_KEY = 'divo_mes_pwa_v1';
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
-      variants: [
-        { id: 'v1', name: 'Finecorsa', minutes: 10, active: false },
-        { id: 'v2', name: 'Radiocomando', minutes: 15, active: false },
-        { id: 'v3', name: 'Carrello elettrico', minutes: 20, active: false }
-      ],
-      logs: []
-    };
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2400);
-    }
-
-    function renderVariants() {
-      const box = document.getElementById('variantsList');
-      box.innerHTML = '';
-      state.variants.forEach((v) => {
-        const chip = document.createElement('div');
-        chip.className = 'variant-chip' + (v.active ? ' active' : '');
-        chip.onclick = (e) => {
-          if (e.target.classList.contains('variant-del')) return;
-          v.active = !v.active;
-          saveState();
-          renderVariants();
-          updateCalculation();
-        };
-        chip.innerHTML = `<span>${v.name} (<b>+${v.minutes}m</b>)</span><button class="variant-del" title="Elimina" onclick="deleteVariant('${v.id}')">✕</button>`;
-        box.appendChild(chip);
-      });
-    }
-
-    function addVariant() {
-      const nameEl = document.getElementById('newVarName');
-      const minEl = document.getElementById('newVarMin');
-      const name = nameEl.value.trim();
-      const minutes = parseInt(minEl.value, 10);
-      if (!name || isNaN(minutes)) {
-        showToast('Inserisci nome e minuti');
-        return;
-      }
-      state.variants.push({ id: 'v_' + Date.now(), name, minutes, active: true });
-      nameEl.value = '';
-      minEl.value = '';
-      saveState();
-      renderVariants();
-      updateCalculation();
-      showToast('Variante salvata');
-    }
-
-    function deleteVariant(id) {
-      state.variants = state.variants.filter(v => v.id !== id);
-      saveState();
-      renderVariants();
-      updateCalculation();
-    }
-
-    function updateCalculation() {
-      const [model, baseStr] = document.getElementById('modelSelect').value.split('|');
-      const base = parseInt(baseStr, 10);
-      const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
-      const activeVars = state.variants.filter(v => v.active);
-      const varSum = activeVars.reduce((acc, v) => acc + v.minutes, 0);
-      const unitMin = base + varSum;
-      const totalMin = unitMin * qty;
-      const h = Math.floor(totalMin / 60);
-      const m = totalMin % 60;
-
-      document.getElementById('baseTimeLabel').textContent = `Base: ${base} min/pz`;
-      document.getElementById('totalTimeDisplay').textContent = `${h}h ${String(m).padStart(2, '0')}m`;
-      document.getElementById('breakdownText').textContent = `${qty} pz × (${base}${varSum ? ' + ' + varSum : ''} min) = ${totalMin} min`;
-    }
-
-    function saveEntry() {
-      const [model] = document.getElementById('modelSelect').value.split('|');
-      const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
-      const phase = document.getElementById('phaseSelect').value;
-      const type = document.getElementById('typeSelect').value;
-      const note = document.getElementById('noteInput').value.trim();
-      const total = document.getElementById('totalTimeDisplay').textContent;
-      const activeVars = state.variants.filter(v => v.active).map(v => v.name);
-
-      state.logs.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-        model,
-        qty,
-        phase,
-        type,
-        note,
-        total,
-        variants: activeVars
-      });
-      document.getElementById('noteInput').value = '';
-      saveState();
-      renderLogs();
-      showToast('Voce salvata');
-    }
-
-    function deleteLog(id) {
-      state.logs = state.logs.filter(l => l.id !== id);
-      saveState();
-      renderLogs();
-    }
-
-    function renderLogs() {
-      const list = document.getElementById('logList');
-      document.getElementById('logCount').textContent = state.logs.length;
-      if (!state.logs.length) {
-        list.innerHTML = '<div style="font-size:13px;color:var(--muted);">Nessuna registrazione salvata.</div>';
-        return;
-      }
-      list.innerHTML = state.logs.map(l => `
-        <div class="log-item">
-          <div class="log-head">
-            <div>
-              <span class="badge ${l.type === 'Anomalia' ? 'anomalia' : ''}">${l.type}</span>
-              <strong style="margin-left:6px;">${l.model} (×${l.qty})</strong>
+    <!-- FINESTRA MODALE GENERICA -->
+    <div id="divo-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+        <div class="w-full max-w-xl max-h-[88vh] divo-surface border border-zinc-700 rounded-2xl flex flex-col overflow-hidden">
+            <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-2">
+                <h3 id="divo-modal-title" class="text-base sm:text-lg font-extrabold text-zinc-100 break-words"></h3>
+                <button id="btn-divo-modal-close" type="button"
+                    class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700">
+                    Chiudi
+                </button>
             </div>
-            <button class="variant-del" onclick="deleteLog(${l.id})">✕</button>
-          </div>
-          <div style="color:#cbd5e1;font-size:12px;">Fase: <b>${l.phase}</b> · Tempo: <b>${l.total}</b> · ${l.date}</div>
-          ${l.variants && l.variants.length ? `<div style="color:#fca5a5;font-size:11px;margin-top:2px;">Varianti: ${l.variants.join(', ')}</div>` : ''}
-          ${l.note ? `<div style="margin-top:4px;color:#f8fafc;">${l.note}</div>` : ''}
+            <div id="divo-modal-body" class="p-4 overflow-y-auto space-y-4 text-sm"></div>
         </div>
-      `).join('');
-    }
+    </div>
 
-    function copySummary() {
-      if (!state.logs.length) return showToast('Nessun dato da copiare');
-      const txt = state.logs.map(l => `[${l.date}] ${l.type.toUpperCase()} | ${l.phase} | ${l.model} x${l.qty} (${l.total})${l.note ? ' - ' + l.note : ''}`).join('\n');
-      navigator.clipboard.writeText(txt).then(() => showToast('Riepilogo copiato!'));
-    }
+    <!-- AVVISO NON BLOCCANTE -->
+    <div id="divo-toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-zinc-900 text-zinc-100 border border-zinc-600 text-xs sm:text-sm font-semibold shadow-lg"></div>
 
-    function openModal() { document.getElementById('menuModal').classList.add('open'); }
-    function closeModal() { document.getElementById('menuModal').classList.remove('open'); }
+    <!-- DIALOGO DI CONFERMA PER AZIONI DISTRUTTIVE -->
+    <div id="divo-confirm-dialog" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-2xl divo-surface border border-zinc-700 p-5 space-y-4 shadow-2xl">
+            <div class="space-y-1.5">
+                <h4 id="divo-confirm-title" class="text-base sm:text-lg font-extrabold text-zinc-100">
+                    Sei sicuro di eliminare?
+                </h4>
+                <p id="divo-confirm-message" class="text-xs sm:text-sm text-zinc-400 break-words">
+                    Questa azione non può essere annullata.
+                </p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button id="btn-divo-confirm-cancel" type="button"
+                    class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700 transition">
+                    Annulla
+                </button>
+                <button id="btn-divo-confirm-ok" type="button"
+                    class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold transition">
+                    Sì, elimina
+                </button>
+            </div>
+        </div>
+    </div>
 
-    function copyJsonBackup() {
-      navigator.clipboard.writeText(JSON.stringify(state, null, 2)).then(() => showToast('JSON copiato negli appunti!'));
-    }
+    <script>
+        (function () {
+            'use strict';
 
-    function downloadJsonBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `backup_mes_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-    }
+            const STORAGE_KEY = 'divo_produzione_paranchi_v6';
 
-    function restoreFromText() {
-      try {
-        const parsed = JSON.parse(document.getElementById('restoreJsonInput').value);
-        if (!parsed || typeof parsed !== 'object') throw new Error();
-        state = {
-          variants: Array.isArray(parsed.variants) ? parsed.variants : state.variants,
-          logs: Array.isArray(parsed.logs) ? parsed.logs : state.logs
-        };
-        saveState();
-        renderVariants();
-        updateCalculation();
-        renderLogs();
-        closeModal();
-        showToast('Backup ripristinato!');
-      } catch {
-        showToast('JSON non valido');
-      }
-    }
+            // Preset rapidi predefiniti per elementi/varianti speciali sui paranchi (nome + minuti salvati)
+            const DEFAULT_SPECIAL_PRESETS = [
+                { name: 'Coperchi con maniglie', minutes: 10 },
+                { name: 'Finecorsa 3 fili', minutes: 10 },
+                { name: 'Finecorsa 4 fili', minutes: 10 },
+                { name: 'Stromag', minutes: 10 },
+                { name: 'Cella di carico', minutes: 10 }
+            ];
 
-    // Prompt installazione PWA
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-    function triggerInstall() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt = null;
-      } else {
-        showToast('Usa il menu del browser: Aggiungi a schermata Home');
-      }
-    }
+            function normalizeSpecialPreset(item) {
+                if (!item) return null;
+                if (typeof item === 'string') {
+                    const cleanName = item.trim();
+                    return cleanName ? { name: cleanName, minutes: 10 } : null;
+                }
+                if (typeof item === 'object' && item.name) {
+                    const cleanName = String(item.name).trim();
+                    if (!cleanName) return null;
+                    return {
+                        name: cleanName,
+                        minutes: Math.max(0, Math.round(Number(item.minutes) || 0))
+                    };
+                }
+                return null;
+            }
 
-    renderVariants();
-    updateCalculation();
-    renderLogs();
-  </script>
+            // 9 fasi standard MES predefinite
+            const DEFAULT_PHASES = [
+                { id: 'p1', name: '1. Preparazione materiale' },
+                { id: 'p2', name: '2. Assemblaggio meccanico' },
+                { id: 'p3', name: '3. Assemblaggio freno' },
+                { id: 'p4', name: '4. Assemblaggio elettrico' },
+                { id: 'p5', name: '5. Collaudo' },
+                { id: 'p6', name: '6. Preparazione coperchi' },
+                { id: 'p7', name: '7. Preparazione kit catena e bozzello' },
+                { id: 'p8', name: '8. Finitura e immatricolazione' },
+                { id: 'p9', name: '9. Inserimento catena' }
+            ];
+
+            // 9 macchine predefinite
+            const INITIAL_MACHINE_MODELS = [
+                { id: 'm-divo-1', name: 'Divo 1' },
+                { id: 'm-divo-2', name: 'Divo 2' },
+                { id: 'm-divo-2-c1', name: 'Divo 2 C1' },
+                { id: 'm-divo-2-compact', name: 'Divo 2 Compact' },
+                { id: 'm-divo-3', name: 'Divo 3' },
+                { id: 'm-divo-3-c1', name: 'Divo 3 C1' },
+                { id: 'm-divo-4', name: 'Divo 4' },
+                { id: 'm-divo-4-c1', name: 'Divo 4 C1' },
+                { id: 'm-divo-4-2t', name: 'Divo 4 2 ton.' }
+            ];
+
+            function createEmptyPhasesForList(phaseList) {
+                const map = {};
+                phaseList.forEach(function (phase) {
+                    map[phase.id] = 0;
+                });
+                return map;
+            }
+
+            function createEmptyNotesForList(phaseList) {
+                const map = {};
+                phaseList.forEach(function (phase) {
+                    map[phase.id] = '';
+                });
+                return map;
+            }
+
+            function createEmptyCoverVariantsForList(phaseList) {
+                const map = {};
+                phaseList.forEach(function (phase) {
+                    map[phase.id] = { simple: 0, handles: 0 };
+                });
+                return map;
+            }
+
+            function cloneDefaultPhasesList() {
+                return DEFAULT_PHASES.map(function (p) {
+                    return { id: p.id, name: p.name };
+                });
+            }
+
+            function createDefaultState() {
+                const machines = INITIAL_MACHINE_MODELS.map(function (model) {
+                    const phaseList = cloneDefaultPhasesList();
+                    return {
+                        id: model.id,
+                        name: model.name,
+                        quantity: 1,
+                        phaseList: phaseList,
+                        phases: createEmptyPhasesForList(phaseList),
+                        phaseNotes: createEmptyNotesForList(phaseList),
+                        coverVariants: createEmptyCoverVariantsForList(phaseList),
+                        coverMode: 'both',
+                        specialElements: [],
+                        anomalies: []
+                    };
+                });
+
+                return {
+                    selectedMachineId: machines[0].id,
+                    specialPresets: DEFAULT_SPECIAL_PRESETS.map(function (p) {
+                        return { name: p.name, minutes: p.minutes };
+                    }),
+                    machines: machines
+                };
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('divo_produzione_paranchi_v5');
+                    if (!raw) {
+                        return createDefaultState();
+                    }
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || !Array.isArray(parsed.machines) || parsed.machines.length === 0) {
+                        return createDefaultState();
+                    }
+
+                    if (Array.isArray(parsed.specialPresets)) {
+                        parsed.specialPresets = parsed.specialPresets
+                            .map(normalizeSpecialPreset)
+                            .filter(function (p) { return p !== null; });
+                    } else {
+                        const legacyCustom = Array.isArray(parsed.customSpecialPresets)
+                            ? parsed.customSpecialPresets
+                                .map(normalizeSpecialPreset)
+                                .filter(function (p) { return p !== null; })
+                            : [];
+                        parsed.specialPresets = DEFAULT_SPECIAL_PRESETS.map(function (p) {
+                            return { name: p.name, minutes: p.minutes };
+                        }).concat(legacyCustom);
+                    }
+
+                    parsed.machines.forEach(function (m) {
+                        m.quantity = Math.max(1, Math.round(Number(m.quantity) || 1));
+                        if (!Array.isArray(m.phaseList) || m.phaseList.length === 0) {
+                            m.phaseList = cloneDefaultPhasesList();
+                        } else {
+                            const existingIds = new Set(m.phaseList.map(function (p) { return p.id; }));
+                            DEFAULT_PHASES.forEach(function (defP, idx) {
+                                if (!existingIds.has(defP.id)) {
+                                    m.phaseList.splice(Math.min(idx, m.phaseList.length), 0, { id: defP.id, name: defP.name });
+                                }
+                            });
+                        }
+                        if (!m.phases || typeof m.phases !== 'object') {
+                            m.phases = createEmptyPhasesForList(m.phaseList);
+                        }
+                        if (!m.phaseNotes || typeof m.phaseNotes !== 'object') {
+                            m.phaseNotes = createEmptyNotesForList(m.phaseList);
+                        }
+                        if (!m.coverVariants || typeof m.coverVariants !== 'object') {
+                            m.coverVariants = createEmptyCoverVariantsForList(m.phaseList);
+                        }
+                        if (m.coverMode !== 'simple' && m.coverMode !== 'handles' && m.coverMode !== 'both') {
+                            m.coverMode = 'both';
+                        }
+                        if (!Array.isArray(m.specialElements)) {
+                            m.specialElements = [];
+                        } else {
+                            m.specialElements = m.specialElements.map(function (el, idx) {
+                                return {
+                                    id: el && el.id ? String(el.id) : ('se-' + idx + '-' + Date.now()),
+                                    name: el && el.name ? String(el.name) : 'Elemento speciale',
+                                    minutes: Math.max(0, Math.round(Number(el && el.minutes) || 0)),
+                                    active: Boolean(el && el.active)
+                                };
+                            });
+                        }
+                        m.phaseList.forEach(function (p) {
+                            if (typeof m.phases[p.id] !== 'number') {
+                                m.phases[p.id] = 0;
+                            }
+                            if (typeof m.phaseNotes[p.id] !== 'string') {
+                                m.phaseNotes[p.id] = '';
+                            }
+                            if (!m.coverVariants[p.id] || typeof m.coverVariants[p.id] !== 'object') {
+                                m.coverVariants[p.id] = { simple: 0, handles: 0 };
+                            } else {
+                                m.coverVariants[p.id].simple = Math.max(0, Math.round(Number(m.coverVariants[p.id].simple) || 0));
+                                m.coverVariants[p.id].handles = Math.max(0, Math.round(Number(m.coverVariants[p.id].handles) || 0));
+                            }
+                        });
+                        if (!Array.isArray(m.anomalies)) {
+                            m.anomalies = [];
+                        }
+                    });
+
+                    const exists = parsed.machines.some(function (m) {
+                        return m.id === parsed.selectedMachineId;
+                    });
+                    if (!exists) {
+                        parsed.selectedMachineId = parsed.machines[0].id;
+                    }
+
+                    return parsed;
+                } catch (err) {
+                    return createDefaultState();
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (err) {
+                    showToast('Impossibile salvare i dati in locale.');
+                }
+            }
+
+            let state = loadState();
+            let activeFilter = 'all';
+            let searchQuery = '';
+
+            // Stato cronometro
+            let swRunning = false;
+            let swElapsedMs = 0;
+            let swLastTick = 0;
+            let swInterval = null;
+
+            // Stato trascinamento schede
+            let longPressTimer = null;
+            let dragArmedId = null;
+            let draggedMachineId = null;
+
+            // Callback conferma azione distruttiva
+            let pendingConfirmCallback = null;
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById('divo-toast');
+                toast.textContent = message;
+                toast.classList.remove('hidden');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(function () {
+                    toast.classList.add('hidden');
+                }, 2600);
+            }
+
+            function askConfirm(title, message, onConfirm) {
+                pendingConfirmCallback = onConfirm;
+                document.getElementById('divo-confirm-title').textContent = title || 'Sei sicuro di eliminare?';
+                document.getElementById('divo-confirm-message').textContent = message || 'Questa azione non può essere annullata.';
+                document.getElementById('divo-confirm-dialog').classList.remove('hidden');
+            }
+
+            function closeConfirmDialog() {
+                pendingConfirmCallback = null;
+                document.getElementById('divo-confirm-dialog').classList.add('hidden');
+            }
+
+            function getSelectedMachine() {
+                return state.machines.find(function (m) {
+                    return m.id === state.selectedMachineId;
+                }) || state.machines[0];
+            }
+
+            function getMachinePhases(machine) {
+                if (!machine || !Array.isArray(machine.phaseList) || machine.phaseList.length === 0) {
+                    return cloneDefaultPhasesList();
+                }
+                return machine.phaseList;
+            }
+
+            function getMachineQuantity(machine) {
+                if (!machine) return 1;
+                return Math.max(1, Math.round(Number(machine.quantity) || 1));
+            }
+
+            function getMachineUnitMinutes(machine) {
+                if (!machine || !machine.phases) return 0;
+                const machinePhases = getMachinePhases(machine);
+                const baseMinutes = machinePhases.reduce(function (sum, phase) {
+                    const val = Number(machine.phases[phase.id]) || 0;
+                    return sum + Math.max(0, val);
+                }, 0);
+
+                const activeExtrasMinutes = Array.isArray(machine.specialElements)
+                    ? machine.specialElements.reduce(function (acc, item) {
+                        if (item && item.active) {
+                            return acc + Math.max(0, Math.round(Number(item.minutes) || 0));
+                        }
+                        return acc;
+                    }, 0)
+                    : 0;
+
+                return baseMinutes + activeExtrasMinutes;
+            }
+
+            function getMachineTotalMinutes(machine) {
+                return getMachineUnitMinutes(machine) * getMachineQuantity(machine);
+            }
+
+            function getActiveSpecialElements(machine) {
+                if (!machine || !Array.isArray(machine.specialElements)) return [];
+                return machine.specialElements.filter(function (item) {
+                    return item && item.active;
+                });
+            }
+
+            function formatMinutesLabel(totalMinutes) {
+                const mins = Math.max(0, Math.round(Number(totalMinutes) || 0));
+                const hrs = Math.floor(mins / 60);
+                const rem = mins % 60;
+                if (hrs <= 0) {
+                    return mins + ' min';
+                }
+                return hrs + 'h ' + rem + 'm (' + mins + ' min)';
+            }
+
+            function openModal(title, bodyHtml) {
+                document.getElementById('divo-modal-title').textContent = title;
+                document.getElementById('divo-modal-body').innerHTML = bodyHtml;
+                document.getElementById('divo-modal').classList.remove('hidden');
+            }
+
+            function closeModal() {
+                document.getElementById('divo-modal').classList.add('hidden');
+                document.getElementById('divo-modal-body').innerHTML = '';
+            }
+
+            // Genera maglie di catena zincata lungo i bordi laterali
+            function buildSideChains() {
+                const leftTrack = document.getElementById('divo-chain-left');
+                const rightTrack = document.getElementById('divo-chain-right');
+                if (!leftTrack || !rightTrack) return;
+
+                const docHeight = Math.max(
+                    document.body.scrollHeight,
+                    document.documentElement.scrollHeight,
+                    window.innerHeight
+                );
+                const rawCount = Math.max(24, Math.ceil(docHeight / 21) + 8);
+                const linkCount = rawCount % 2 === 0 ? rawCount : rawCount + 1;
+
+                function renderTrackHtml(trackEl) {
+                    let html = '';
+                    for (let i = 0; i < linkCount; i++) {
+                        const isCross = i % 2 === 1;
+                        html += '<span class="divo-chain-link' + (isCross ? ' divo-chain-link--cross' : '') + '"></span>';
+                    }
+                    trackEl.innerHTML = html;
+                }
+
+                renderTrackHtml(leftTrack);
+                renderTrackHtml(rightTrack);
+            }
+
+            // Aggiorna i 4 riquadri superiori sincronizzati alla macchina selezionata
+            function renderTopCards() {
+                const selected = getSelectedMachine();
+                const machinePhases = getMachinePhases(selected);
+                const qty = getMachineQuantity(selected);
+                const unitMins = getMachineUnitMinutes(selected);
+                const totalMins = getMachineTotalMinutes(selected);
+                const anomaliesCount = selected && Array.isArray(selected.anomalies) ? selected.anomalies.length : 0;
+
+                document.getElementById('badge-machines-count').textContent = String(state.machines.length);
+                document.getElementById('label-selected-machine-card').textContent = selected ? selected.name : '';
+
+                document.getElementById('badge-phases-count').textContent = String(machinePhases.length);
+                document.getElementById('label-selected-machine-phases').textContent = selected ? selected.name : '';
+
+                document.getElementById('machine-total-time').textContent = formatMinutesLabel(totalMins);
+                document.getElementById('label-selected-machine-time').textContent = selected
+                    ? (selected.name + ' · Qtà: ' + qty + ' · Unitario: ' + formatMinutesLabel(unitMins) + ' · Tocca per dettagli / extra')
+                    : '';
+
+                const extrasBadge = document.getElementById('total-time-extras-badge');
+                const activeExtras = getActiveSpecialElements(selected);
+                if (extrasBadge) {
+                    if (activeExtras.length > 0) {
+                        const extraUnitSum = activeExtras.reduce(function (acc, item) {
+                            return acc + Math.max(0, Math.round(Number(item.minutes) || 0));
+                        }, 0);
+                        const extraTotalSum = extraUnitSum * qty;
+                        const names = activeExtras.map(function (item) {
+                            return item.name + ' (+' + (Number(item.minutes) || 0) + 'm/pz)';
+                        }).join(', ');
+                        extrasBadge.textContent = 'Extra attivi (+' + extraTotalSum + ' min totali / +' + extraUnitSum + 'm/pz): ' + names;
+                        extrasBadge.classList.remove('hidden');
+                    } else {
+                        extrasBadge.textContent = '';
+                        extrasBadge.classList.add('hidden');
+                    }
+                }
+
+                const coverNotice = document.getElementById('total-time-cover-notice');
+                if (coverNotice) {
+                    coverNotice.textContent = '';
+                    coverNotice.classList.add('hidden');
+                }
+
+                document.getElementById('badge-anomalies-count').textContent = String(anomaliesCount);
+                document.getElementById('label-selected-machine-anomalies').textContent = selected ? selected.name : '';
+            }
+
+            // Aggiorna intestazione e quantità del riquadro Modifica tempistica
+            function renderPhaseTimesPanel() {
+                const selected = getSelectedMachine();
+                const container = document.getElementById('phase-times-list');
+                const nameEl = document.getElementById('phase-panel-machine-name');
+                const qtyInput = document.getElementById('input-machine-quantity');
+                if (!selected || !container) return;
+
+                const qty = getMachineQuantity(selected);
+                if (qtyInput && document.activeElement !== qtyInput) {
+                    qtyInput.value = String(qty);
+                }
+
+                if (nameEl) {
+                    nameEl.textContent = 'Preparazione materiali — ' + selected.name + ' (Quantità: ' + qty + ')';
+                }
+
+                container.innerHTML = '';
+                buildSideChains();
+            }
+
+            // Apre la finestra con l'intera lista delle fasi della macchina selezionata
+            function openPhaseTimesListModal() {
+                const selected = getSelectedMachine();
+                if (!selected) return;
+                const machinePhases = getMachinePhases(selected);
+                const phaseNotes = selected.phaseNotes || {};
+                const qty = getMachineQuantity(selected);
+
+                const html = machinePhases.map(function (phase) {
+                    const unitMins = Math.max(0, Math.round(Number(selected.phases[phase.id]) || 0));
+                    const totalPhaseMins = unitMins * qty;
+                    const noteText = phaseNotes[phase.id] || '';
+                    const hasNote = noteText.trim().length > 0;
+                    return (
+                        '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-2.5">' +
+                            '<div class="flex items-start justify-between gap-2">' +
+                                '<div class="min-w-0">' +
+                                    '<div class="text-xs sm:text-sm font-bold text-zinc-100 break-words">' +
+                                        escapeHtml(phase.name) +
+                                    '</div>' +
+                                    '<div class="text-[11px] font-bold text-sky-300 mt-0.5">' +
+                                        'Totale x' + qty + ': ' + totalPhaseMins + ' min (' + unitMins + ' min/pz)' +
+                                    '</div>' +
+                                '</div>' +
+                                '<button type="button" data-phase-note="' + escapeHtml(phase.id) + '" ' +
+                                    'class="px-2.5 py-1 rounded-lg ' + (hasNote ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'bg-zinc-950 text-zinc-300 border-zinc-700') + ' hover:bg-zinc-800 text-xs font-bold border shrink-0">' +
+                                    (hasNote ? 'Nota ✓' : '+ Nota') +
+                                '</button>' +
+                            '</div>' +
+                            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                                '<div class="flex items-center gap-1.5">' +
+                                    '<button type="button" data-phase-step="-1" data-phase-id="' + escapeHtml(phase.id) + '" ' +
+                                        'class="w-9 h-9 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-100 font-black border border-zinc-700">-</button>' +
+                                    '<input type="number" min="0" step="1" value="' + unitMins + '" data-phase-input="' + escapeHtml(phase.id) + '" ' +
+                                        'class="w-16 h-9 text-center rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 font-bold text-sm">' +
+                                    '<button type="button" data-phase-step="1" data-phase-id="' + escapeHtml(phase.id) + '" ' +
+                                        'class="w-9 h-9 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-100 font-black border border-zinc-700">+</button>' +
+                                    '<span class="text-xs text-zinc-400 font-semibold ml-1">min/pz</span>' +
+                                '</div>' +
+                                '<button type="button" data-apply-sw-phase="' + escapeHtml(phase.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 text-xs font-bold border border-zinc-700">' +
+                                    'Usa cronometro' +
+                                '</button>' +
+                            '</div>' +
+                            (hasNote
+                                ? '<div class="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5 break-words">Nota: ' + escapeHtml(noteText) + '</div>'
+                                : '') +
+                        '</div>'
+                    );
+                }).join('');
+
+                openModal(
+                    'Lista Fasi — ' + selected.name + ' (Qtà: ' + qty + ')',
+                    '<div id="modal-phase-times-list" class="space-y-3">' + html + '</div>'
+                );
+            }
+
+            // Finestra modale per aggiungere o modificare una nota su una fase
+            function openPhaseNoteModal(phaseId) {
+                const selected = getSelectedMachine();
+                if (!selected || !phaseId) return;
+                const machinePhases = getMachinePhases(selected);
+                const phaseObj = machinePhases.find(function (p) { return p.id === phaseId; });
+                const currentNote = (selected.phaseNotes && selected.phaseNotes[phaseId]) ? selected.phaseNotes[phaseId] : '';
+
+                openModal(
+                    'Nota Fase — ' + (phaseObj ? phaseObj.name : 'Fase'),
+                    '<form id="form-save-phase-note" data-phase-id="' + escapeHtml(phaseId) + '" class="space-y-3">' +
+                        '<div class="text-xs text-zinc-400">Macchina: <strong class="text-zinc-200">' + escapeHtml(selected.name) + '</strong></div>' +
+                        '<textarea id="textarea-phase-note" rows="4" placeholder="Scrivi qui una nota o osservazione per questa fase..." ' +
+                            'class="w-full p-3 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' + escapeHtml(currentNote) + '</textarea>' +
+                        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                            '<div class="flex items-center gap-2">' +
+                                '<button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold">Salva nota</button>' +
+                                '<button type="button" id="btn-cancel-phase-note" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700">Indietro</button>' +
+                            '</div>' +
+                            (currentNote.trim().length > 0
+                                ? '<button type="button" id="btn-clear-phase-note" data-phase-id="' + escapeHtml(phaseId) + '" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-red-400 text-xs font-bold border border-zinc-700">Elimina nota</button>'
+                                : '') +
+                        '</div>' +
+                    '</form>'
+                );
+            }
+
+            // Renderizza le schede macchina in basso
+            function renderMachineCardsList() {
+                const container = document.getElementById('machine-cards-list');
+                container.innerHTML = '';
+
+                state.machines.forEach(function (machine) {
+                    const isSelected = machine.id === state.selectedMachineId;
+                    const qty = getMachineQuantity(machine);
+                    const totalMins = getMachineTotalMinutes(machine);
+                    const anomCount = Array.isArray(machine.anomalies) ? machine.anomalies.length : 0;
+
+                    const card = document.createElement('div');
+                    card.setAttribute('data-machine-card', machine.id);
+                    card.className =
+                        'p-3.5 sm:p-4 rounded-2xl divo-surface border transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 select-none ' +
+                        (isSelected ? 'border-red-600/80' : 'border-zinc-800');
+
+                    card.innerHTML =
+                        '<div class="space-y-1 min-w-0">' +
+                            '<div class="flex items-center gap-2 flex-wrap">' +
+                                '<span class="text-sm sm:text-base font-extrabold text-zinc-100 break-words">' +
+                                    escapeHtml(machine.name) +
+                                '</span>' +
+                                (isSelected
+                                    ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-red-600/20 text-red-400 border border-red-600/40">Attiva</span>'
+                                    : '') +
+                            '</div>' +
+                            '<div class="text-xs text-zinc-400 flex flex-wrap gap-3">' +
+                                '<span>Qtà: <strong class="text-zinc-200">' + qty + '</strong></span>' +
+                                '<span>Tempo totale: <strong class="text-zinc-200">' + escapeHtml(formatMinutesLabel(totalMins)) + '</strong></span>' +
+                                '<span>Anomalie: <strong class="' + (anomCount > 0 ? 'text-red-400' : 'text-zinc-200') + '">' + anomCount + '</strong></span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                            '<button type="button" data-select-machine="' + escapeHtml(machine.id) + '" ' +
+                                'class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-xs font-bold border border-zinc-700 transition">' +
+                                'Seleziona' +
+                            '</button>' +
+                            '<button type="button" data-open-anomalies="' + escapeHtml(machine.id) + '" ' +
+                                'class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-xs font-bold border border-zinc-700 transition">' +
+                                'Anomalie (' + anomCount + ')' +
+                            '</button>' +
+                        '</div>';
+
+                    container.appendChild(card);
+                });
+
+                buildSideChains();
+            }
+
+            function getFilteredMachinesList() {
+                return state.machines.filter(function (m) {
+                    const matchesSearch = !searchQuery.trim() ||
+                        m.name.toLowerCase().indexOf(searchQuery.trim().toLowerCase()) !== -1;
+                    const matchesFilter = activeFilter !== 'anomalies' || (m.anomalies && m.anomalies.length > 0);
+                    return matchesSearch && matchesFilter;
+                });
+            }
+
+            function buildFilteredMachinesListHtml() {
+                const filtered = getFilteredMachinesList();
+                if (filtered.length === 0) {
+                    return '<p class="text-xs text-zinc-400 py-2">Nessuna macchina trovata con i criteri impostati.</p>';
+                }
+
+                return filtered.map(function (m) {
+                    const aCount = (m.anomalies || []).length;
+                    const isCurrent = m.id === state.selectedMachineId;
+                    return (
+                        '<div class="p-3 rounded-xl bg-zinc-900 border ' + (isCurrent ? 'border-red-600/70' : 'border-zinc-800') + ' flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
+                            '<div class="min-w-0">' +
+                                '<div class="font-bold text-zinc-100 break-words">' + escapeHtml(m.name) + '</div>' +
+                                '<div class="text-xs text-zinc-400">Totale: ' + escapeHtml(formatMinutesLabel(getMachineTotalMinutes(m))) + ' · Anomalie: ' + aCount + '</div>' +
+                            '</div>' +
+                            '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                                '<button type="button" data-modal-select-machine="' + escapeHtml(m.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Usa</button>' +
+                                '<button type="button" data-modal-edit-machine="' + escapeHtml(m.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-600">Modifica</button>' +
+                                '<button type="button" data-modal-delete-machine="' + escapeHtml(m.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-red-400 text-xs font-bold border border-zinc-700">Elimina</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            function openMachinesModal() {
+                const listHtml = buildFilteredMachinesListHtml();
+
+                openModal(
+                    'Gestione Macchine (' + state.machines.length + ')',
+                    '<div class="flex flex-col sm:flex-row gap-2">' +
+                        '<input id="modal-search-machine" type="text" value="' + escapeHtml(searchQuery) + '" placeholder="Cerca modello..." ' +
+                            'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' +
+                        '<div class="flex gap-1.5">' +
+                            '<button id="modal-filter-all" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border ' +
+                                (activeFilter === 'all' ? 'bg-red-600 text-white border-red-600' : 'bg-zinc-900 text-zinc-300 border-zinc-700') + '">Tutte</button>' +
+                            '<button id="modal-filter-anomalies" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border ' +
+                                (activeFilter === 'anomalies' ? 'bg-red-600 text-white border-red-600' : 'bg-zinc-900 text-zinc-300 border-zinc-700') + '">Con anomalie</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div id="modal-machines-filtered-list" class="space-y-2">' + listHtml + '</div>' +
+                    '<form id="form-add-machine" class="pt-3 border-t border-zinc-800 flex gap-2">' +
+                        '<input id="input-new-machine-name" type="text" required placeholder="Nuova macchina (es. Divo 5)..." ' +
+                            'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' +
+                        '<button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shrink-0">Aggiungi</button>' +
+                    '</form>'
+                );
+            }
+
+            function openEditMachineModal(machineId, returnToMesList) {
+                const machine = state.machines.find(function (m) { return m.id === machineId; });
+                if (!machine) return;
+                const machinePhases = getMachinePhases(machine);
+                const anomalies = Array.isArray(machine.anomalies) ? machine.anomalies : [];
+
+                const phaseInputsHtml = machinePhases.map(function (p) {
+                    const mins = Number(machine.phases[p.id]) || 0;
+                    return (
+                        '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">' +
+                            '<label for="edit-p-' + escapeHtml(p.id) + '" class="text-xs font-semibold text-zinc-200 break-words">' + escapeHtml(p.name) + '</label>' +
+                            '<div class="flex items-center gap-1.5 shrink-0">' +
+                                '<input id="edit-p-' + escapeHtml(p.id) + '" type="number" min="0" step="1" value="' + mins + '" data-edit-phase-id="' + escapeHtml(p.id) + '" ' +
+                                    'class="w-20 px-2 py-1 text-center rounded-lg bg-[#050505] border border-zinc-700 text-zinc-100 text-xs font-bold">' +
+                                '<span class="text-xs text-zinc-400">min</span>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                const anomaliesHtml = anomalies.length === 0
+                    ? '<p class="text-xs text-zinc-400">Nessuna anomalia registrata per questa macchina.</p>'
+                    : anomalies.map(function (a) {
+                        return (
+                            '<div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-start justify-between gap-2">' +
+                                '<div class="min-w-0">' +
+                                    '<div class="text-xs sm:text-sm font-semibold text-zinc-100 break-words">' + escapeHtml(a.text) + '</div>' +
+                                    '<div class="text-[11px] text-zinc-400 mt-0.5">' + escapeHtml(a.date || '') + '</div>' +
+                                '</div>' +
+                                '<button type="button" data-edit-delete-anomaly="' + escapeHtml(a.id) + '" data-machine-id="' + escapeHtml(machine.id) + '" ' +
+                                    'class="px-2.5 py-1 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-red-400 text-xs font-bold border border-zinc-700 shrink-0">Elimina</button>' +
+                            '</div>'
+                        );
+                    }).join('');
+
+                openModal(
+                    'Modifica Macchina — ' + machine.name,
+                    '<form id="form-edit-machine" data-machine-id="' + escapeHtml(machine.id) + '" data-return-mes="' + (returnToMesList ? '1' : '0') + '" class="space-y-4">' +
+                        '<div class="space-y-1.5">' +
+                            '<label for="input-edit-machine-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Nome macchina</label>' +
+                            '<input id="input-edit-machine-name" type="text" required value="' + escapeHtml(machine.name) + '" ' +
+                                'class="w-full px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-semibold focus:outline-none focus:border-red-500">' +
+                        '</div>' +
+                        '<div class="space-y-2">' +
+                            '<div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Tempi fasi lavorazione MES</div>' +
+                            '<div class="space-y-2">' + phaseInputsHtml + '</div>' +
+                        '</div>' +
+                        '<div class="space-y-2 pt-2 border-t border-zinc-800">' +
+                            '<div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Anomalie macchina (' + anomalies.length + ')</div>' +
+                            '<div class="flex gap-2">' +
+                                '<input id="input-edit-new-anomaly" type="text" placeholder="Nuova anomalia da annotare..." ' +
+                                    'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' +
+                                '<button type="button" id="btn-edit-add-anomaly" data-machine-id="' + escapeHtml(machine.id) + '" ' +
+                                    'class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-600 shrink-0">+ Anomalia</button>' +
+                            '</div>' +
+                            '<div class="space-y-2">' + anomaliesHtml + '</div>' +
+                        '</div>' +
+                        '<div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">' +
+                            '<button type="button" id="btn-cancel-edit-machine" data-return-mes="' + (returnToMesList ? '1' : '0') + '" ' +
+                                'class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700">Annulla</button>' +
+                            '<button type="submit" ' +
+                                'class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold">Salva modifiche</button>' +
+                        '</div>' +
+                    '</form>'
+                );
+            }
+
+            function openPhasesMotorsListModal() {
+                const motorsHtml = state.machines.map(function (m) {
+                    const pCount = getMachinePhases(m).length;
+                    const tMins = getMachineTotalMinutes(m);
+                    const isCurrent = m.id === state.selectedMachineId;
+                    return (
+                        '<div class="p-3 rounded-xl bg-zinc-900 border ' + (isCurrent ? 'border-red-600/70' : 'border-zinc-800') + ' flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
+                            '<div class="min-w-0">' +
+                                '<div class="font-bold text-zinc-100 break-words">' + escapeHtml(m.name) + '</div>' +
+                                '<div class="text-xs text-zinc-400">Fasi MES: ' + pCount + ' · Totale: ' + escapeHtml(formatMinutesLabel(tMins)) + '</div>' +
+                            '</div>' +
+                            '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                                '<button type="button" data-mes-open-motor="' + escapeHtml(m.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Fasi MES</button>' +
+                                '<button type="button" data-mes-edit-motor="' + escapeHtml(m.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-600">Modifica</button>' +
+                                '<button type="button" data-mes-delete-motor="' + escapeHtml(m.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-red-400 text-xs font-bold border border-zinc-700">Elimina</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                openModal(
+                    'Fasi Lavorazione MES — Macchine (' + state.machines.length + ')',
+                    '<div class="space-y-2">' + motorsHtml + '</div>' +
+                    '<form id="form-mes-add-machine" class="pt-3 border-t border-zinc-800 flex gap-2">' +
+                        '<input id="input-mes-new-machine-name" type="text" required placeholder="Nuova macchina (es. Divo 5)..." ' +
+                            'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' +
+                        '<button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shrink-0">Aggiungi</button>' +
+                    '</form>'
+                );
+            }
+
+            function openPhasesModal(machineId) {
+                const targetMachine = state.machines.find(function (m) { return m.id === machineId; }) || getSelectedMachine();
+                if (!targetMachine) return;
+                const machinePhases = getMachinePhases(targetMachine);
+                const qty = getMachineQuantity(targetMachine);
+
+                const listHtml = machinePhases.map(function (p) {
+                    const unitMins = Math.max(0, Math.round(Number(targetMachine.phases[p.id]) || 0));
+                    const totalPhaseMins = unitMins * qty;
+                    return (
+                        '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col gap-2">' +
+                            '<div class="font-semibold text-zinc-100 whitespace-nowrap">' + escapeHtml(p.name) + '</div>' +
+                            '<div class="text-xs font-bold text-zinc-400">' + totalPhaseMins + ' min totali (' + unitMins + ' min/pz × ' + qty + ')</div>' +
+                            '<div class="flex items-center gap-2 pt-0.5">' +
+                                '<button type="button" data-edit-single-phase="' + escapeHtml(p.id) + '" data-motor-id="' + escapeHtml(targetMachine.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-600">Modifica</button>' +
+                                '<button type="button" data-delete-phase="' + escapeHtml(p.id) + '" data-motor-id="' + escapeHtml(targetMachine.id) + '" ' +
+                                    'class="px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-red-400 text-xs font-bold border border-zinc-700">Rimuovi</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                openModal(
+                    'Fasi MES — ' + targetMachine.name + ' (' + machinePhases.length + ')',
+                    '<div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-800">' +
+                        '<span class="text-xs font-semibold text-zinc-400">Macchina: <strong class="text-zinc-200">' + escapeHtml(targetMachine.name) + '</strong></span>' +
+                        '<button type="button" id="btn-back-to-mes-motors" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-bold border border-zinc-700">Tutte le macchine</button>' +
+                    '</div>' +
+                    '<form id="form-add-phase" data-motor-id="' + escapeHtml(targetMachine.id) + '" class="flex gap-2">' +
+                        '<input id="input-new-phase-name" type="text" required placeholder="Nuova fase lavorazione per ' + escapeHtml(targetMachine.name) + '..." ' +
+                            'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' +
+                        '<button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shrink-0">Aggiungi</button>' +
+                    '</form>' +
+                    '<div class="space-y-2">' + listHtml + '</div>'
+                );
+            }
+
+            function openEditSinglePhaseModal(machineId, phaseId) {
+                const targetMachine = state.machines.find(function (m) { return m.id === machineId; }) || getSelectedMachine();
+                if (!targetMachine || !phaseId) return;
+                const machinePhases = getMachinePhases(targetMachine);
+                const phaseObj = machinePhases.find(function (p) { return p.id === phaseId; });
+                if (!phaseObj) return;
+
+                openModal(
+                    'Modifica Fase MES — ' + targetMachine.name,
+                    '<form id="form-rename-single-phase" data-motor-id="' + escapeHtml(targetMachine.id) + '" data-phase-id="' + escapeHtml(phaseId) + '" class="space-y-3">' +
+                        '<label for="input-rename-phase" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Nome fase lavorazione</label>' +
+                        '<input id="input-rename-phase" type="text" required value="' + escapeHtml(phaseObj.name) + '" ' +
+                            'class="w-full px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-semibold focus:outline-none focus:border-red-500">' +
+                        '<div class="flex items-center justify-end gap-2 pt-2">' +
+                            '<button type="button" id="btn-cancel-rename-phase" data-motor-id="' + escapeHtml(targetMachine.id) + '" ' +
+                                'class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700">Annulla</button>' +
+                            '<button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold">Salva fase</button>' +
+                        '</div>' +
+                    '</form>'
+                );
+            }
+
+            function openTotalTimeDetailsModal() {
+                const selected = getSelectedMachine();
+                if (!selected) return;
+                const qty = getMachineQuantity(selected);
+                const unitMins = getMachineUnitMinutes(selected);
+                const totalMins = getMachineTotalMinutes(selected);
+                const machinePhases = getMachinePhases(selected);
+
+                const rowsHtml = machinePhases.map(function (p) {
+                    const unitPhaseMins = Math.max(0, Math.round(Number(selected.phases[p.id]) || 0));
+                    const totalPhaseMins = unitPhaseMins * qty;
+                    return (
+                        '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">' +
+                            '<span class="text-xs sm:text-sm text-zinc-200 font-medium break-words">' + escapeHtml(p.name) + ' <span class="text-zinc-400 text-xs">(' + unitPhaseMins + ' min/pz)</span></span>' +
+                            '<span class="text-xs sm:text-sm font-extrabold text-zinc-100 shrink-0">' + totalPhaseMins + ' min</span>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                const specialElements = Array.isArray(selected.specialElements) ? selected.specialElements : [];
+                const activeExtras = getActiveSpecialElements(selected);
+                const extraUnitSum = activeExtras.reduce(function (acc, item) {
+                    return acc + Math.max(0, Math.round(Number(item.minutes) || 0));
+                }, 0);
+                const extrasSum = extraUnitSum * qty;
+
+                const allPresets = Array.isArray(state.specialPresets) ? state.specialPresets : [];
+
+                const presetsHtml = allPresets.length === 0
+                    ? '<span class="text-[11px] text-zinc-400">Nessuna voce rapida salvata. Usa "+ Aggiungi nuova voce" o il modulo qui sotto per crearne una.</span>'
+                    : allPresets.map(function (presetItem) {
+                        const pObj = normalizeSpecialPreset(presetItem);
+                        if (!pObj) return '';
+                        return (
+                            '<div class="inline-flex items-center rounded-lg bg-zinc-900 border border-zinc-700 overflow-hidden">' +
+                                '<button type="button" data-quick-preset="' + escapeHtml(pObj.name) + '" data-quick-preset-minutes="' + pObj.minutes + '" ' +
+                                    'class="px-2.5 py-1 hover:bg-zinc-800 text-zinc-300 text-[11px] font-semibold transition">' +
+                                    '+ ' + escapeHtml(pObj.name) + ' <span class="text-sky-300 font-bold">(+' + pObj.minutes + 'm)</span>' +
+                                '</button>' +
+                                '<button type="button" data-remove-quick-preset="' + escapeHtml(pObj.name) + '" title="Elimina voce rapida" aria-label="Elimina ' + escapeHtml(pObj.name) + '" ' +
+                                    'class="px-2 py-1 hover:bg-red-900/60 text-zinc-400 hover:text-red-300 text-[11px] font-bold border-l border-zinc-700 transition">×</button>' +
+                            '</div>'
+                        );
+                    }).join('');
+
+                const specialItemsHtml = specialElements.length === 0
+                    ? '<p class="text-xs text-zinc-400">Nessun elemento extra configurato: viene usato il tempo della macchina normale.</p>'
+                    : specialElements.map(function (el) {
+                        const isAct = Boolean(el.active);
+                        const elUnitMins = Math.max(0, Math.round(Number(el.minutes) || 0));
+                        const elTotalMins = elUnitMins * qty;
+                        return (
+                            '<div class="p-2.5 rounded-xl bg-zinc-950/90 border ' + (isAct ? 'border-sky-500/60' : 'border-zinc-800') + ' flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
+                                '<div class="min-w-0">' +
+                                    '<div class="text-xs sm:text-sm font-bold text-zinc-100 break-words">' +
+                                        escapeHtml(el.name) +
+                                        ' <span class="text-sky-300">(+' + elTotalMins + ' min / +' + elUnitMins + ' min/pz)</span>' +
+                                    '</div>' +
+                                    '<div class="text-[11px] ' + (isAct ? 'text-sky-300 font-semibold' : 'text-zinc-500') + '">' +
+                                        (isAct ? 'Attivo nel Tempo Totale' : 'Non attivo (tempo normale)') +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                                    '<button type="button" data-toggle-special-element="' + escapeHtml(el.id) + '" ' +
+                                        'class="px-2.5 py-1.5 rounded-lg ' + (isAct ? 'bg-sky-500 text-black font-black' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold border border-zinc-600') + ' text-xs transition">' +
+                                        (isAct ? 'Disattiva (Normale)' : 'Attiva Extra') +
+                                    '</button>' +
+                                    '<button type="button" data-edit-special-element="' + escapeHtml(el.id) + '" ' +
+                                        'class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 text-xs font-bold border border-zinc-600 transition">' +
+                                        'Modifica' +
+                                    '</button>' +
+                                    '<button type="button" data-delete-special-element="' + escapeHtml(el.id) + '" ' +
+                                        'class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-red-900/60 text-red-400 text-xs font-bold border border-zinc-700 transition">' +
+                                        'Elimina' +
+                                    '</button>' +
+                                '</div>' +
+                            '</div>'
+                        );
+                    }).join('');
+
+                const specialBoxHtml =
+                    '<div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/40 text-xs text-zinc-200 space-y-2.5">' +
+                        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                            '<div class="font-bold text-sky-300">Elementi / Varianti Speciali (opzionali)</div>' +
+                            '<div class="flex flex-wrap items-center gap-1.5">' +
+                                '<button type="button" id="btn-open-add-custom-preset" ' +
+                                    'class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-black text-[11px] font-black transition">' +
+                                    '+ Aggiungi nuova voce' +
+                                '</button>' +
+                                (activeExtras.length > 0
+                                    ? '<button type="button" id="btn-reset-normal-time" ' +
+                                          'class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-[11px] font-bold border border-zinc-600">' +
+                                          'Usa tempo normale (disattiva extra)' +
+                                      '</button>'
+                                    : '<span class="text-[11px] text-sky-200/80 font-semibold">Modalità normale attiva</span>') +
+                            '</div>' +
+                        '</div>' +
+                        '<p class="text-zinc-300">Di default viene calcolato il tempo della macchina normale. Se ci sono elementi extra (es. coperchi con maniglie, finecorsa, stromag, cella di carico), aggiungili e attivali qui:</p>' +
+                        '<div class="flex flex-wrap gap-1.5">' + presetsHtml + '</div>' +
+                        '<form id="form-add-special-element" class="flex flex-col sm:flex-row gap-2">' +
+                            '<input id="input-special-element-name" type="text" required placeholder="Scrivi nome variante o sceglila sopra..." ' +
+                                'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-sky-400">' +
+                            '<input id="input-special-element-minutes" type="number" min="0" step="1" value="10" aria-label="Minuti aggiuntivi per pezzo" ' +
+                                'class="w-full sm:w-24 px-2.5 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-bold text-center focus:outline-none focus:border-sky-400">' +
+                            '<button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-black text-xs sm:text-sm font-black shrink-0">' +
+                                '+ Aggiungi' +
+                            '</button>' +
+                        '</form>' +
+                        '<div class="space-y-1.5">' + specialItemsHtml + '</div>' +
+                        (extrasSum > 0
+                            ? '<div class="text-[11px] font-bold text-sky-300">Totale extra attivi sommati al tempo normale (x' + qty + '): +' + extrasSum + ' min (+' + extraUnitSum + ' min/pz)</div>'
+                            : '') +
+                    '</div>';
+
+                openModal(
+                    'Dettaglio Tempo Totale — ' + selected.name + ' (Qtà: ' + qty + ')',
+                    '<div class="text-base font-black text-zinc-100">Totale attivo (x' + qty + '): ' + escapeHtml(formatMinutesLabel(totalMins)) + ' <span class="text-xs font-semibold text-zinc-400">(' + escapeHtml(formatMinutesLabel(unitMins)) + '/pz)</span></div>' +
+                    specialBoxHtml +
+                    '<div class="space-y-2">' + rowsHtml + '</div>'
+                );
+            }
+
+            function openAddCustomSpecialPresetModal() {
+                const selected = getSelectedMachine();
+                openModal(
+                    'Aggiungi Nuova Variante / Elemento Extra',
+                    '<form id="form-save-custom-special-preset" class="space-y-3">' +
+                        '<div class="space-y-1">' +
+                            '<label for="input-custom-preset-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Nome elemento / variante</label>' +
+                            '<input id="input-custom-preset-name" type="text" required placeholder="Es. Bozzello 2 tiri, Catena inox, Radiocomando..." ' +
+                                'class="w-full px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-semibold focus:outline-none focus:border-sky-400">' +
+                        '</div>' +
+                        '<div class="space-y-1">' +
+                            '<label for="input-custom-preset-minutes" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Minuti aggiuntivi per pezzo (min/pz)</label>' +
+                            '<input id="input-custom-preset-minutes" type="number" min="0" step="1" value="10" required ' +
+                                'class="w-full px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400">' +
+                        '</div>' +
+                        '<label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">' +
+                            '<input id="chk-custom-preset-save-list" type="checkbox" checked class="rounded border-zinc-600 bg-zinc-900 text-sky-500">' +
+                            '<span>Salva anche tra i pulsanti rapidi per le prossime volte</span>' +
+                        '</label>' +
+                        '<div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">' +
+                            '<button type="button" id="btn-cancel-custom-preset" ' +
+                                'class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700">Annulla</button>' +
+                            '<button type="submit" ' +
+                                'class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-black text-xs sm:text-sm font-black">' +
+                                'Aggiungi' + (selected ? ' a ' + escapeHtml(selected.name) : '') +
+                            '</button>' +
+                        '</div>' +
+                    '</form>'
+                );
+            }
+
+            function openEditSpecialElementModal(elementId) {
+                const selected = getSelectedMachine();
+                if (!selected || !Array.isArray(selected.specialElements)) return;
+                const target = selected.specialElements.find(function (x) { return x.id === elementId; });
+                if (!target) return;
+
+                openModal(
+                    'Modifica Elemento Extra — ' + selected.name,
+                    '<form id="form-edit-special-element" data-element-id="' + escapeHtml(target.id) + '" class="space-y-3">' +
+                        '<div class="space-y-1">' +
+                            '<label for="input-edit-special-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Nome elemento / variante</label>' +
+                            '<input id="input-edit-special-name" type="text" required value="' + escapeHtml(target.name) + '" ' +
+                                'class="w-full px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-semibold focus:outline-none focus:border-sky-400">' +
+                        '</div>' +
+                        '<div class="space-y-1">' +
+                            '<label for="input-edit-special-minutes" class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Minuti aggiuntivi per pezzo (min/pz)</label>' +
+                            '<input id="input-edit-special-minutes" type="number" min="0" step="1" required value="' + Math.max(0, Math.round(Number(target.minutes) || 0)) + '" ' +
+                                'class="w-full px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400">' +
+                        '</div>' +
+                        '<div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">' +
+                            '<button type="button" id="btn-cancel-edit-special-element" ' +
+                                'class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold border border-zinc-700">Annulla</button>' +
+                            '<button type="submit" ' +
+                                'class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-black text-xs sm:text-sm font-black">Salva modifiche</button>' +
+                        '</div>' +
+                    '</form>'
+                );
+            }
+
+            function openAnomaliesModal(machineId) {
+                const machine = state.machines.find(function (m) { return m.id === machineId; }) || getSelectedMachine();
+                if (!machine) return;
+                const list = Array.isArray(machine.anomalies) ? machine.anomalies : [];
+
+                const itemsHtml = list.length === 0
+                    ? '<p class="text-xs text-zinc-400">Nessuna anomalia registrata per ' + escapeHtml(machine.name) + '.</p>'
+                    : list.map(function (a) {
+                        return (
+                            '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-start justify-between gap-2">' +
+                                '<div class="min-w-0">' +
+                                    '<div class="text-xs sm:text-sm font-semibold text-zinc-100 break-words">' + escapeHtml(a.text) + '</div>' +
+                                    '<div class="text-[11px] text-zinc-400 mt-0.5">' + escapeHtml(a.date || '') + '</div>' +
+                                '</div>' +
+                                '<button type="button" data-delete-anomaly="' + escapeHtml(a.id) + '" data-machine-id="' + escapeHtml(machine.id) + '" ' +
+                                    'class="px-2.5 py-1 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-red-400 text-xs font-bold border border-zinc-700 shrink-0">Elimina</button>' +
+                            '</div>'
+                        );
+                    }).join('');
+
+                openModal(
+                    'Anomalie — ' + machine.name + ' (' + list.length + ')',
+                    '<form id="form-add-anomaly" data-machine-id="' + escapeHtml(machine.id) + '" class="flex gap-2">' +
+                        '<input id="input-new-anomaly" type="text" required placeholder="Descrivi anomalia su ' + escapeHtml(machine.name) + '..." ' +
+                            'class="flex-1 px-3 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-100 text-xs sm:text-sm focus:outline-none focus:border-red-500">' +
+                        '<button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shrink-0">Salva</button>' +
+                    '</form>' +
+                    '<div class="space-y-2">' + itemsHtml + '</div>'
+                );
+            }
+
+            // Cronometro
+            function formatStopwatch(ms) {
+                const totalSec = Math.floor(ms / 1000);
+                const hrs = Math.floor(totalSec / 3600);
+                const mins = Math.floor((totalSec % 3600) / 60);
+                const secs = totalSec % 60;
+                return (
+                    (hrs < 10 ? '0' + hrs : hrs) + ':' +
+                    (mins < 10 ? '0' + mins : mins) + ':' +
+                    (secs < 10 ? '0' + secs : secs)
+                );
+            }
+
+            function updateStopwatchDisplay() {
+                document.getElementById('stopwatch-display').textContent = formatStopwatch(swElapsedMs);
+            }
+
+            function startStopwatch() {
+                if (swRunning) return;
+                swRunning = true;
+                swLastTick = Date.now();
+                swInterval = setInterval(function () {
+                    const now = Date.now();
+                    swElapsedMs += (now - swLastTick);
+                    swLastTick = now;
+                    updateStopwatchDisplay();
+                }, 250);
+            }
+
+            function pauseStopwatch() {
+                if (!swRunning) return;
+                swElapsedMs += (Date.now() - swLastTick);
+                swRunning = false;
+                clearInterval(swInterval);
+                swInterval = null;
+                updateStopwatchDisplay();
+            }
+
+            function resetStopwatch() {
+                swRunning = false;
+                clearInterval(swInterval);
+                swInterval = null;
+                swElapsedMs = 0;
+                updateStopwatchDisplay();
+            }
+
+            function applyStopwatchToPhase(phaseId) {
+                const selected = getSelectedMachine();
+                const machinePhases = getMachinePhases(selected);
+                const targetPhaseId = phaseId || (machinePhases[0] && machinePhases[0].id);
+                if (!selected || !targetPhaseId) return;
+
+                if (swElapsedMs <= 0) {
+                    showToast('Avvia prima il cronometro per applicare i minuti.');
+                    return;
+                }
+                const minutesToAdd = Math.max(1, Math.round(swElapsedMs / 60000));
+                const phaseObj = machinePhases.find(function (p) { return p.id === targetPhaseId; });
+
+                selected.phases[targetPhaseId] = (Number(selected.phases[targetPhaseId]) || 0) + minutesToAdd;
+                saveState();
+                renderAll();
+                showToast('Aggiunti +' + minutesToAdd + ' min a "' + (phaseObj ? phaseObj.name : 'Fase') + '".');
+            }
+
+            // Esportazione CSV, Copia Riepilogo e Backup JSON
+            function exportCsv() {
+                const rows = [['Macchina', 'Quantità', 'Fase Lavorazione MES', 'Minuti Unitari', 'Minuti Totali', 'Note Fase', 'Totale Macchina (min)', 'Anomalie']];
+                state.machines.forEach(function (m) {
+                    const qty = getMachineQuantity(m);
+                    const total = getMachineTotalMinutes(m);
+                    const anomText = (m.anomalies || []).map(function (a) { return a.text; }).join(' | ');
+                    const machinePhases = getMachinePhases(m);
+                    machinePhases.forEach(function (p) {
+                        const noteVal = (m.phaseNotes && m.phaseNotes[p.id]) ? m.phaseNotes[p.id] : '';
+                        const unitPhaseMins = Math.max(0, Math.round(Number(m.phases[p.id]) || 0));
+                        const totalPhaseMins = unitPhaseMins * qty;
+                        rows.push([
+                            '"' + m.name.replace(/"/g, '""') + '"',
+                            qty,
+                            '"' + p.name.replace(/"/g, '""') + '"',
+                            unitPhaseMins,
+                            totalPhaseMins,
+                            '"' + noteVal.replace(/"/g, '""') + '"',
+                            total,
+                            '"' + anomText.replace(/"/g, '""') + '"'
+                        ]);
+                    });
+                });
+                const csvContent = rows.map(function (r) { return r.join(';'); }).join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'divo_produzione_' + new Date().toISOString().slice(0, 10) + '.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Esportazione CSV completata.');
+            }
+
+            function copySummaryToClipboard() {
+                const lines = ['DIVO PRODUZIONE — RIEPILOGO'];
+                state.machines.forEach(function (m) {
+                    const qty = getMachineQuantity(m);
+                    const total = getMachineTotalMinutes(m);
+                    const anomCount = (m.anomalies || []).length;
+                    const machinePhases = getMachinePhases(m);
+                    lines.push('• ' + m.name + ' (Qtà: ' + qty + '): ' + formatMinutesLabel(total) + ' | Anomalie: ' + anomCount);
+                    machinePhases.forEach(function (p) {
+                        const unitVal = Math.max(0, Math.round(Number(m.phases[p.id]) || 0));
+                        const totalPhaseVal = unitVal * qty;
+                        const noteVal = (m.phaseNotes && m.phaseNotes[p.id]) ? m.phaseNotes[p.id].trim() : '';
+                        if (unitVal > 0 || noteVal) {
+                            lines.push('   - ' + p.name + ': ' + totalPhaseVal + ' min (' + unitVal + ' min/pz)' + (noteVal ? ' (Nota: ' + noteVal + ')' : ''));
+                        }
+                    });
+                });
+                const text = lines.join('\n');
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Riepilogo copiato negli appunti.');
+                } catch (err) {
+                    showToast('Impossibile copiare il riepilogo.');
+                }
+                document.body.removeChild(ta);
+            }
+
+            function exportJsonBackup() {
+                const jsonString = JSON.stringify(state, null, 2);
+
+                // Prova anche il download standard su browser esterni
+                try {
+                    const blob = new Blob([jsonString], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'divo_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                } catch (err) {
+                    // Ignora se l'anteprima blocca i download
+                }
+
+                // Mostra anche il testo JSON copiabile per anteprima mobile
+                openModal(
+                    'Backup JSON — Copia o Scarica',
+                    '<div class="space-y-3">' +
+                        '<p class="text-xs text-zinc-300">Se il browser dell\'anteprima blocca il download del file, tocca <strong>Copia Backup JSON</strong> qui sotto e incollalo nelle Note o in un messaggio per salvarlo al sicuro:</p>' +
+                        '<textarea id="textarea-backup-json-output" readonly rows="8" ' +
+                            'class="w-full p-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-200 text-[11px] font-mono focus:outline-none">' + escapeHtml(jsonString) + '</textarea>' +
+                        '<div class="flex flex-wrap items-center justify-end gap-2">' +
+                            '<button type="button" id="btn-copy-json-backup-text" ' +
+                                'class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold">' +
+                                'Copia Backup JSON' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            function openImportJsonModal() {
+                openModal(
+                    'Ripristina Backup JSON',
+                    '<div class="space-y-3">' +
+                        '<p class="text-xs text-zinc-300">Seleziona un file <strong>.json</strong> dal telefono oppure incolla qui sotto il testo del backup copiato in precedenza:</p>' +
+                        '<div>' +
+                            '<label class="inline-block px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-600 cursor-pointer">' +
+                                'Scegli file .json' +
+                                '<input id="modal-import-json-file" type="file" accept=".json,application/json" class="hidden">' +
+                            '</label>' +
+                        '</div>' +
+                        '<textarea id="textarea-restore-json-input" rows="7" placeholder="Incolla qui il codice JSON del backup..." ' +
+                            'class="w-full p-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-zinc-200 text-[11px] font-mono focus:outline-none focus:border-red-500"></textarea>' +
+                        '<div class="flex items-center justify-end gap-2">' +
+                            '<button type="button" id="btn-restore-json-from-text" ' +
+                                'class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold">' +
+                                'Ripristina dati' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            function applyParsedJsonBackup(rawText) {
+                try {
+                    const parsed = JSON.parse(rawText);
+                    if (!parsed || !Array.isArray(parsed.machines)) {
+                        showToast('Dati JSON non validi.');
+                        return;
+                    }
+                    state = parsed;
+                    saveState();
+                    state = loadState();
+                    renderAll();
+                    closeModal();
+                    showToast('Backup ripristinato con successo.');
+                } catch (err) {
+                    showToast('Errore: formato JSON non valido.');
+                }
+            }
+
+            function importJsonBackup(file) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    applyParsedJsonBackup(ev.target.result);
+                };
+                reader.readAsText(file);
+            }
+
+            function renderAll() {
+                renderTopCards();
+                renderPhaseTimesPanel();
+                renderMachineCardsList();
+            }
+
+            // Riordino schede tramite pressione prolungata e trascinamento
+            function setupDragAndLongPress() {
+                const listEl = document.getElementById('machine-cards-list');
+
+                listEl.addEventListener('pointerdown', function (e) {
+                    if (e.target.closest('button')) return;
+                    const card = e.target.closest('[data-machine-card]');
+                    if (!card) return;
+                    const id = card.getAttribute('data-machine-card');
+                    clearTimeout(longPressTimer);
+                    longPressTimer = setTimeout(function () {
+                        dragArmedId = id;
+                        card.setAttribute('draggable', 'true');
+                        card.classList.add('dragging-active');
+                        showToast('Trascina la scheda nella posizione desiderata.');
+                    }, 350);
+                });
+
+                function clearLongPress() {
+                    clearTimeout(longPressTimer);
+                }
+
+                listEl.addEventListener('pointerup', clearLongPress);
+                listEl.addEventListener('pointercancel', clearLongPress);
+
+                listEl.addEventListener('dragstart', function (e) {
+                    const card = e.target.closest('[data-machine-card]');
+                    if (!card) return;
+                    const id = card.getAttribute('data-machine-card');
+                    if (dragArmedId !== id) {
+                        e.preventDefault();
+                        return;
+                    }
+                    draggedMachineId = id;
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+
+                listEl.addEventListener('dragover', function (e) {
+                    if (!draggedMachineId) return;
+                    e.preventDefault();
+                    const targetCard = e.target.closest('[data-machine-card]');
+                    listEl.querySelectorAll('.drag-over-target').forEach(function (el) {
+                        el.classList.remove('drag-over-target');
+                    });
+                    if (targetCard && targetCard.getAttribute('data-machine-card') !== draggedMachineId) {
+                        targetCard.classList.add('drag-over-target');
+                    }
+                });
+
+                listEl.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    const targetCard = e.target.closest('[data-machine-card]');
+                    listEl.querySelectorAll('.drag-over-target').forEach(function (el) {
+                        el.classList.remove('drag-over-target');
+                    });
+                    if (!draggedMachineId || !targetCard) return;
+
+                    const targetId = targetCard.getAttribute('data-machine-card');
+                    if (targetId && targetId !== draggedMachineId) {
+                        const fromIdx = state.machines.findIndex(function (m) { return m.id === draggedMachineId; });
+                        const toIdx = state.machines.findIndex(function (m) { return m.id === targetId; });
+                        if (fromIdx !== -1 && toIdx !== -1) {
+                            const moved = state.machines.splice(fromIdx, 1)[0];
+                            state.machines.splice(toIdx, 0, moved);
+                            saveState();
+                            renderAll();
+                            showToast('Ordine schede aggiornato.');
+                        }
+                    }
+                });
+
+                listEl.addEventListener('dragend', function () {
+                    draggedMachineId = null;
+                    dragArmedId = null;
+                    listEl.querySelectorAll('[data-machine-card]').forEach(function (el) {
+                        el.removeAttribute('draggable');
+                        el.classList.remove('dragging-active', 'drag-over-target');
+                    });
+                });
+            }
+
+            // Collegamento eventi principali
+            function bindEvents() {
+                document.getElementById('btn-divo-confirm-cancel').addEventListener('click', closeConfirmDialog);
+                document.getElementById('btn-divo-confirm-ok').addEventListener('click', function () {
+                    const cb = pendingConfirmCallback;
+                    closeConfirmDialog();
+                    if (typeof cb === 'function') {
+                        cb();
+                    }
+                });
+
+                document.getElementById('btn-menu-toggle').addEventListener('click', function () {
+                    document.getElementById('nav-drawer').classList.toggle('hidden');
+                });
+
+                const installMenuBtn = document.getElementById('menu-install-app');
+                if (installMenuBtn) {
+                    installMenuBtn.addEventListener('click', triggerInstallApp);
+                }
+
+                document.getElementById('menu-export-csv').addEventListener('click', exportCsv);
+                document.getElementById('menu-copy-summary').addEventListener('click', copySummaryToClipboard);
+                document.getElementById('menu-export-json').addEventListener('click', exportJsonBackup);
+                document.getElementById('menu-import-json-btn').addEventListener('click', openImportJsonModal);
+
+                document.getElementById('card-machines').addEventListener('click', openMachinesModal);
+                document.getElementById('card-phases').addEventListener('click', function () {
+                    openPhasesModal(state.selectedMachineId);
+                });
+                document.getElementById('card-total-time').addEventListener('click', openTotalTimeDetailsModal);
+                document.getElementById('card-anomalies').addEventListener('click', function () {
+                    openAnomaliesModal(state.selectedMachineId);
+                });
+
+                document.getElementById('btn-sw-start').addEventListener('click', startStopwatch);
+                document.getElementById('btn-sw-pause').addEventListener('click', pauseStopwatch);
+                document.getElementById('btn-sw-reset').addEventListener('click', resetStopwatch);
+
+                document.getElementById('btn-open-phase-list-modal').addEventListener('click', openPhaseTimesListModal);
+
+                function setSelectedMachineQuantity(nextQty) {
+                    const selected = getSelectedMachine();
+                    if (!selected) return;
+                    selected.quantity = Math.max(1, Math.round(Number(nextQty) || 1));
+                    saveState();
+                    renderAll();
+                }
+
+                const qtyInputEl = document.getElementById('input-machine-quantity');
+                if (qtyInputEl) {
+                    qtyInputEl.addEventListener('input', function (e) {
+                        const rawVal = e.target.value;
+                        if (rawVal === '') return;
+                        const parsed = Math.max(1, Math.round(Number(rawVal) || 1));
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        selected.quantity = parsed;
+                        saveState();
+                        renderTopCards();
+                        renderMachineCardsList();
+                        const nameEl = document.getElementById('phase-panel-machine-name');
+                        if (nameEl) {
+                            nameEl.textContent = 'Preparazione materiali — ' + selected.name + ' (Quantità: ' + parsed + ')';
+                        }
+                    });
+
+                    qtyInputEl.addEventListener('blur', function (e) {
+                        const selected = getSelectedMachine();
+                        const currentQty = getMachineQuantity(selected);
+                        e.target.value = String(currentQty);
+                    });
+                }
+
+                document.getElementById('btn-qty-minus').addEventListener('click', function () {
+                    const selected = getSelectedMachine();
+                    if (!selected) return;
+                    setSelectedMachineQuantity(getMachineQuantity(selected) - 1);
+                });
+
+                document.getElementById('btn-qty-plus').addEventListener('click', function () {
+                    const selected = getSelectedMachine();
+                    if (!selected) return;
+                    setSelectedMachineQuantity(getMachineQuantity(selected) + 1);
+                });
+
+                document.getElementById('btn-reset-machine-phases').addEventListener('click', function () {
+                    const selected = getSelectedMachine();
+                    if (!selected) return;
+                    askConfirm(
+                        'Sei sicuro di azzerare i tempi?',
+                        'Tutti i minuti delle fasi di "' + selected.name + '" verranno riportati a 0.',
+                        function () {
+                            const machinePhases = getMachinePhases(selected);
+                            machinePhases.forEach(function (p) {
+                                selected.phases[p.id] = 0;
+                            });
+                            saveState();
+                            renderAll();
+                            showToast('Fasi azzerate per "' + selected.name + '".');
+                        }
+                    );
+                });
+
+                document.getElementById('machine-cards-list').addEventListener('click', function (e) {
+                    const selectBtn = e.target.closest('[data-select-machine]');
+                    if (selectBtn) {
+                        state.selectedMachineId = selectBtn.getAttribute('data-select-machine');
+                        saveState();
+                        renderAll();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        showToast('Macchina selezionata: ' + getSelectedMachine().name);
+                        return;
+                    }
+
+                    const anomBtn = e.target.closest('[data-open-anomalies]');
+                    if (anomBtn) {
+                        openAnomaliesModal(anomBtn.getAttribute('data-open-anomalies'));
+                    }
+                });
+
+                document.getElementById('btn-divo-modal-close').addEventListener('click', closeModal);
+                document.getElementById('divo-modal').addEventListener('click', function (e) {
+                    if (e.target.id === 'divo-modal') {
+                        closeModal();
+                    }
+                });
+
+                const modalBody = document.getElementById('divo-modal-body');
+
+                modalBody.addEventListener('change', function (e) {
+                    if (e.target.id === 'modal-import-json-file' && e.target.files && e.target.files[0]) {
+                        importJsonBackup(e.target.files[0]);
+                        e.target.value = '';
+                    }
+                });
+
+                modalBody.addEventListener('input', function (e) {
+                    if (e.target.id === 'modal-search-machine') {
+                        searchQuery = e.target.value;
+                        const filteredListEl = document.getElementById('modal-machines-filtered-list');
+                        if (filteredListEl) {
+                            filteredListEl.innerHTML = buildFilteredMachinesListHtml();
+                        }
+                        return;
+                    }
+
+                    if (e.target.matches('[data-phase-input]')) {
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        const pId = e.target.getAttribute('data-phase-input');
+                        const val = Math.max(0, Math.round(Number(e.target.value) || 0));
+                        selected.phases[pId] = val;
+                        saveState();
+                        renderTopCards();
+                        renderMachineCardsList();
+                    }
+                });
+
+                modalBody.addEventListener('click', function (e) {
+                    if (e.target.id === 'btn-copy-json-backup-text') {
+                        const ta = document.getElementById('textarea-backup-json-output');
+                        if (ta) {
+                            ta.select();
+                            ta.setSelectionRange(0, ta.value.length);
+                            try {
+                                document.execCommand('copy');
+                                showToast('Backup JSON copiato negli appunti!');
+                            } catch (err) {
+                                showToast('Seleziona il testo e copialo manualmente.');
+                            }
+                        }
+                        return;
+                    }
+
+                    if (e.target.id === 'btn-restore-json-from-text') {
+                        const ta = document.getElementById('textarea-restore-json-input');
+                        const raw = ta ? ta.value.trim() : '';
+                        if (!raw) {
+                            showToast('Incolla prima il testo JSON.');
+                            return;
+                        }
+                        applyParsedJsonBackup(raw);
+                        return;
+                    }
+
+                    const stepBtn = e.target.closest('[data-phase-step]');
+                    if (stepBtn) {
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        const pId = stepBtn.getAttribute('data-phase-id');
+                        const delta = Number(stepBtn.getAttribute('data-phase-step')) || 0;
+                        const current = Number(selected.phases[pId]) || 0;
+                        selected.phases[pId] = Math.max(0, current + delta);
+                        saveState();
+                        renderAll();
+                        openPhaseTimesListModal();
+                        return;
+                    }
+
+                    const noteBtn = e.target.closest('[data-phase-note]');
+                    if (noteBtn) {
+                        openPhaseNoteModal(noteBtn.getAttribute('data-phase-note'));
+                        return;
+                    }
+
+                    const clearNoteBtn = e.target.closest('#btn-clear-phase-note');
+                    if (clearNoteBtn) {
+                        const selected = getSelectedMachine();
+                        const pId = clearNoteBtn.getAttribute('data-phase-id');
+                        if (selected && selected.phaseNotes && pId) {
+                            selected.phaseNotes[pId] = '';
+                            saveState();
+                            renderAll();
+                            openPhaseNoteModal(pId);
+                            showToast('Nota rimossa.');
+                        }
+                        return;
+                    }
+
+                    const cancelNoteBtn = e.target.closest('#btn-cancel-phase-note');
+                    if (cancelNoteBtn) {
+                        openPhaseTimesListModal();
+                        return;
+                    }
+
+                    const swBtn = e.target.closest('[data-apply-sw-phase]');
+                    if (swBtn) {
+                        applyStopwatchToPhase(swBtn.getAttribute('data-apply-sw-phase'));
+                        if (document.getElementById('modal-phase-times-list')) {
+                            openPhaseTimesListModal();
+                        }
+                        return;
+                    }
+
+                    const presetBtn = e.target.closest('[data-quick-preset]');
+                    if (presetBtn) {
+                        const selected = getSelectedMachine();
+                        const presetName = presetBtn.getAttribute('data-quick-preset') || '';
+                        const presetMins = Math.max(0, Math.round(Number(presetBtn.getAttribute('data-quick-preset-minutes')) || 0));
+                        if (!selected || !presetName) return;
+
+                        if (!Array.isArray(selected.specialElements)) {
+                            selected.specialElements = [];
+                        }
+                        const existing = selected.specialElements.find(function (el) {
+                            return el && el.name && el.name.toLowerCase() === presetName.toLowerCase();
+                        });
+                        if (existing) {
+                            existing.active = true;
+                            existing.minutes = presetMins;
+                        } else {
+                            selected.specialElements.push({
+                                id: 'se-' + Date.now(),
+                                name: presetName,
+                                minutes: presetMins,
+                                active: true
+                            });
+                        }
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Attivato "' + presetName + '" (+' + presetMins + ' min salvati).');
+                        return;
+                    }
+
+                    const removePresetBtn = e.target.closest('[data-remove-quick-preset]');
+                    if (removePresetBtn) {
+                        const presetToRemove = removePresetBtn.getAttribute('data-remove-quick-preset') || '';
+                        if (Array.isArray(state.specialPresets)) {
+                            state.specialPresets = state.specialPresets.filter(function (p) {
+                                const pObj = normalizeSpecialPreset(p);
+                                return pObj && pObj.name !== presetToRemove;
+                            });
+                            saveState();
+                            openTotalTimeDetailsModal();
+                            showToast('Voce rapida "' + presetToRemove + '" eliminata.');
+                        }
+                        return;
+                    }
+
+                    if (e.target.id === 'btn-open-add-custom-preset') {
+                        openAddCustomSpecialPresetModal();
+                        return;
+                    }
+
+                    if (e.target.id === 'btn-cancel-custom-preset') {
+                        openTotalTimeDetailsModal();
+                        return;
+                    }
+
+                    const editSpecialBtn = e.target.closest('[data-edit-special-element]');
+                    if (editSpecialBtn) {
+                        openEditSpecialElementModal(editSpecialBtn.getAttribute('data-edit-special-element'));
+                        return;
+                    }
+
+                    if (e.target.id === 'btn-cancel-edit-special-element') {
+                        openTotalTimeDetailsModal();
+                        return;
+                    }
+
+                    const toggleSpecialBtn = e.target.closest('[data-toggle-special-element]');
+                    if (toggleSpecialBtn) {
+                        const selected = getSelectedMachine();
+                        if (!selected || !Array.isArray(selected.specialElements)) return;
+                        const elId = toggleSpecialBtn.getAttribute('data-toggle-special-element');
+                        const target = selected.specialElements.find(function (x) { return x.id === elId; });
+                        if (target) {
+                            target.active = !target.active;
+                            saveState();
+                            renderAll();
+                            openTotalTimeDetailsModal();
+                            showToast(target.active ? ('Attivato: ' + target.name) : ('Ripristinato tempo normale per ' + target.name));
+                        }
+                        return;
+                    }
+
+                    const delSpecialBtn = e.target.closest('[data-delete-special-element]');
+                    if (delSpecialBtn) {
+                        const selected = getSelectedMachine();
+                        if (!selected || !Array.isArray(selected.specialElements)) return;
+                        const elId = delSpecialBtn.getAttribute('data-delete-special-element');
+                        selected.specialElements = selected.specialElements.filter(function (x) { return x.id !== elId; });
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Elemento extra rimosso.');
+                        return;
+                    }
+
+                    if (e.target.id === 'btn-reset-normal-time') {
+                        const selected = getSelectedMachine();
+                        if (!selected || !Array.isArray(selected.specialElements)) return;
+                        selected.specialElements.forEach(function (x) { x.active = false; });
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Ripristinato il tempo della macchina normale.');
+                        return;
+                    }
+
+                    if (e.target.id === 'modal-filter-all') {
+                        activeFilter = 'all';
+                        openMachinesModal();
+                        return;
+                    }
+                    if (e.target.id === 'modal-filter-anomalies') {
+                        activeFilter = 'anomalies';
+                        openMachinesModal();
+                        return;
+                    }
+
+                    const selM = e.target.closest('[data-modal-select-machine]');
+                    if (selM) {
+                        state.selectedMachineId = selM.getAttribute('data-modal-select-machine');
+                        saveState();
+                        renderAll();
+                        closeModal();
+                        showToast('Macchina attiva: ' + getSelectedMachine().name);
+                        return;
+                    }
+
+                    const editM = e.target.closest('[data-modal-edit-machine]');
+                    if (editM) {
+                        openEditMachineModal(editM.getAttribute('data-modal-edit-machine'), false);
+                        return;
+                    }
+
+                    const cancelEditM = e.target.closest('#btn-cancel-edit-machine');
+                    if (cancelEditM) {
+                        if (cancelEditM.getAttribute('data-return-mes') === '1') {
+                            openPhasesMotorsListModal();
+                        } else {
+                            openMachinesModal();
+                        }
+                        return;
+                    }
+
+                    const editAddAnomBtn = e.target.closest('#btn-edit-add-anomaly');
+                    if (editAddAnomBtn) {
+                        const mId = editAddAnomBtn.getAttribute('data-machine-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        const input = document.getElementById('input-edit-new-anomaly');
+                        const text = input ? input.value.trim() : '';
+                        if (!machine || !text) {
+                            showToast('Scrivi prima il testo dell\'anomalia.');
+                            return;
+                        }
+                        machine.anomalies.unshift({
+                            id: 'a-' + Date.now(),
+                            text: text,
+                            date: new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })
+                        });
+                        saveState();
+                        renderAll();
+                        const formEl = document.getElementById('form-edit-machine');
+                        openEditMachineModal(mId, formEl && formEl.getAttribute('data-return-mes') === '1');
+                        showToast('Anomalia annotata.');
+                        return;
+                    }
+
+                    const editDelAnomBtn = e.target.closest('[data-edit-delete-anomaly]');
+                    if (editDelAnomBtn) {
+                        const aId = editDelAnomBtn.getAttribute('data-edit-delete-anomaly');
+                        const mId = editDelAnomBtn.getAttribute('data-machine-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        if (!machine) return;
+                        const anomObj = machine.anomalies.find(function (a) { return a.id === aId; });
+                        askConfirm(
+                            'Sei sicuro di eliminare?',
+                            'Vuoi rimuovere l\'anomalia' + (anomObj ? ' "' + anomObj.text + '"' : '') + '?',
+                            function () {
+                                machine.anomalies = machine.anomalies.filter(function (a) { return a.id !== aId; });
+                                saveState();
+                                renderAll();
+                                const formEl = document.getElementById('form-edit-machine');
+                                openEditMachineModal(mId, formEl && formEl.getAttribute('data-return-mes') === '1');
+                                showToast('Anomalia rimossa.');
+                            }
+                        );
+                        return;
+                    }
+
+                    const delM = e.target.closest('[data-modal-delete-machine]');
+                    if (delM) {
+                        if (state.machines.length <= 1) {
+                            showToast('Deve rimanere almeno una macchina in elenco.');
+                            return;
+                        }
+                        const id = delM.getAttribute('data-modal-delete-machine');
+                        const targetMachine = state.machines.find(function (m) { return m.id === id; });
+                        askConfirm(
+                            'Sei sicuro di eliminare?',
+                            'Vuoi eliminare definitivamente "' + (targetMachine ? targetMachine.name : 'questa macchina') + '"?',
+                            function () {
+                                state.machines = state.machines.filter(function (m) { return m.id !== id; });
+                                if (state.selectedMachineId === id) {
+                                    state.selectedMachineId = state.machines[0].id;
+                                }
+                                saveState();
+                                renderAll();
+                                openMachinesModal();
+                                showToast('Macchina eliminata.');
+                            }
+                        );
+                        return;
+                    }
+
+                    const mesOpenMotor = e.target.closest('[data-mes-open-motor]');
+                    if (mesOpenMotor) {
+                        const mId = mesOpenMotor.getAttribute('data-mes-open-motor');
+                        state.selectedMachineId = mId;
+                        saveState();
+                        renderAll();
+                        openPhasesModal(mId);
+                        return;
+                    }
+
+                    const mesEditMotor = e.target.closest('[data-mes-edit-motor]');
+                    if (mesEditMotor) {
+                        openEditMachineModal(mesEditMotor.getAttribute('data-mes-edit-motor'), true);
+                        return;
+                    }
+
+                    const mesDeleteMotor = e.target.closest('[data-mes-delete-motor]');
+                    if (mesDeleteMotor) {
+                        if (state.machines.length <= 1) {
+                            showToast('Deve rimanere almeno una macchina in elenco.');
+                            return;
+                        }
+                        const id = mesDeleteMotor.getAttribute('data-mes-delete-motor');
+                        const targetMachine = state.machines.find(function (m) { return m.id === id; });
+                        askConfirm(
+                            'Sei sicuro di eliminare?',
+                            'Vuoi eliminare definitivamente "' + (targetMachine ? targetMachine.name : 'questa macchina') + '" e le sue fasi MES?',
+                            function () {
+                                state.machines = state.machines.filter(function (m) { return m.id !== id; });
+                                if (state.selectedMachineId === id) {
+                                    state.selectedMachineId = state.machines[0].id;
+                                }
+                                saveState();
+                                renderAll();
+                                openPhasesMotorsListModal();
+                                showToast('Macchina eliminata.');
+                            }
+                        );
+                        return;
+                    }
+
+                    const backToMesMotors = e.target.closest('#btn-back-to-mes-motors');
+                    if (backToMesMotors) {
+                        openPhasesMotorsListModal();
+                        return;
+                    }
+
+                    const editSinglePhaseBtn = e.target.closest('[data-edit-single-phase]');
+                    if (editSinglePhaseBtn) {
+                        openEditSinglePhaseModal(
+                            editSinglePhaseBtn.getAttribute('data-motor-id'),
+                            editSinglePhaseBtn.getAttribute('data-edit-single-phase')
+                        );
+                        return;
+                    }
+
+                    const cancelRenamePhaseBtn = e.target.closest('#btn-cancel-rename-phase');
+                    if (cancelRenamePhaseBtn) {
+                        openPhasesModal(cancelRenamePhaseBtn.getAttribute('data-motor-id'));
+                        return;
+                    }
+
+                    const delPhase = e.target.closest('[data-delete-phase]');
+                    if (delPhase) {
+                        const pId = delPhase.getAttribute('data-delete-phase');
+                        const mId = delPhase.getAttribute('data-motor-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        if (!machine) return;
+                        const machinePhases = getMachinePhases(machine);
+                        if (machinePhases.length <= 1) {
+                            showToast('Deve rimanere almeno una fase MES per questa macchina.');
+                            return;
+                        }
+                        const phaseObj = machinePhases.find(function (p) { return p.id === pId; });
+                        askConfirm(
+                            'Sei sicuro di eliminare?',
+                            'Vuoi rimuovere la fase "' + (phaseObj ? phaseObj.name : 'questa fase') + '" da ' + machine.name + '?',
+                            function () {
+                                machine.phaseList = machinePhases.filter(function (p) { return p.id !== pId; });
+                                delete machine.phases[pId];
+                                if (machine.phaseNotes) delete machine.phaseNotes[pId];
+                                if (machine.coverVariants) delete machine.coverVariants[pId];
+                                saveState();
+                                renderAll();
+                                openPhasesModal(machine.id);
+                                showToast('Fase rimossa.');
+                            }
+                        );
+                        return;
+                    }
+
+                    const delAnom = e.target.closest('[data-delete-anomaly]');
+                    if (delAnom) {
+                        const aId = delAnom.getAttribute('data-delete-anomaly');
+                        const mId = delAnom.getAttribute('data-machine-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        if (!machine) return;
+                        const anomObj = machine.anomalies.find(function (a) { return a.id === aId; });
+                        askConfirm(
+                            'Sei sicuro di eliminare?',
+                            'Vuoi rimuovere l\'anomalia' + (anomObj ? ' "' + anomObj.text + '"' : '') + '?',
+                            function () {
+                                machine.anomalies = machine.anomalies.filter(function (a) { return a.id !== aId; });
+                                saveState();
+                                renderAll();
+                                openAnomaliesModal(mId);
+                                showToast('Anomalia rimossa.');
+                            }
+                        );
+                    }
+                });
+
+                modalBody.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    if (e.target.id === 'form-add-machine' || e.target.id === 'form-mes-add-machine') {
+                        const inputId = e.target.id === 'form-add-machine' ? 'input-new-machine-name' : 'input-mes-new-machine-name';
+                        const input = document.getElementById(inputId);
+                        const name = input ? input.value.trim() : '';
+                        if (!name) return;
+                        const newPhaseList = cloneDefaultPhasesList();
+                        const newMachine = {
+                            id: 'm-' + Date.now(),
+                            name: name,
+                            quantity: 1,
+                            phaseList: newPhaseList,
+                            phases: createEmptyPhasesForList(newPhaseList),
+                            phaseNotes: createEmptyNotesForList(newPhaseList),
+                            coverVariants: createEmptyCoverVariantsForList(newPhaseList),
+                            coverMode: 'both',
+                            specialElements: [],
+                            anomalies: []
+                        };
+                        state.machines.push(newMachine);
+                        state.selectedMachineId = newMachine.id;
+                        saveState();
+                        renderAll();
+                        if (e.target.id === 'form-add-machine') {
+                            openMachinesModal();
+                        } else {
+                            openPhasesMotorsListModal();
+                        }
+                        showToast('Macchina "' + name + '" aggiunta.');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-add-special-element') {
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        const nameInp = document.getElementById('input-special-element-name');
+                        const minsInp = document.getElementById('input-special-element-minutes');
+                        const elName = nameInp ? nameInp.value.trim() : '';
+                        const elMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!elName) return;
+                        if (!Array.isArray(selected.specialElements)) {
+                            selected.specialElements = [];
+                        }
+                        selected.specialElements.push({
+                            id: 'se-' + Date.now(),
+                            name: elName,
+                            minutes: elMins,
+                            active: true
+                        });
+                        if (!Array.isArray(state.specialPresets)) {
+                            state.specialPresets = [];
+                        }
+                        const existingPresetIdx = state.specialPresets.findIndex(function (p) {
+                            const pObj = normalizeSpecialPreset(p);
+                            return pObj && pObj.name.toLowerCase() === elName.toLowerCase();
+                        });
+                        if (existingPresetIdx !== -1) {
+                            state.specialPresets[existingPresetIdx] = { name: elName, minutes: elMins };
+                        } else {
+                            state.specialPresets.push({ name: elName, minutes: elMins });
+                        }
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Aggiunto "' + elName + '" (+' + elMins + ' min salvati).');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-save-custom-special-preset') {
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        const nameInp = document.getElementById('input-custom-preset-name');
+                        const minsInp = document.getElementById('input-custom-preset-minutes');
+                        const saveListChk = document.getElementById('chk-custom-preset-save-list');
+                        const elName = nameInp ? nameInp.value.trim() : '';
+                        const elMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!elName) return;
+
+                        if (!Array.isArray(selected.specialElements)) {
+                            selected.specialElements = [];
+                        }
+                        selected.specialElements.push({
+                            id: 'se-' + Date.now(),
+                            name: elName,
+                            minutes: elMins,
+                            active: true
+                        });
+
+                        if (saveListChk && saveListChk.checked) {
+                            if (!Array.isArray(state.specialPresets)) {
+                                state.specialPresets = [];
+                            }
+                            const existingPresetIdx = state.specialPresets.findIndex(function (p) {
+                                const pObj = normalizeSpecialPreset(p);
+                                return pObj && pObj.name.toLowerCase() === elName.toLowerCase();
+                            });
+                            if (existingPresetIdx !== -1) {
+                                state.specialPresets[existingPresetIdx] = { name: elName, minutes: elMins };
+                            } else {
+                                state.specialPresets.push({ name: elName, minutes: elMins });
+                            }
+                        }
+
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Nuovo elemento "' + elName + '" aggiunto (+' + elMins + ' min salvati).');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-edit-special-element') {
+                        const selected = getSelectedMachine();
+                        if (!selected || !Array.isArray(selected.specialElements)) return;
+                        const elId = e.target.getAttribute('data-element-id');
+                        const target = selected.specialElements.find(function (x) { return x.id === elId; });
+                        const nameInp = document.getElementById('input-edit-special-name');
+                        const minsInp = document.getElementById('input-edit-special-minutes');
+                        const newName = nameInp ? nameInp.value.trim() : '';
+                        const newMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!target || !newName) return;
+
+                        const oldName = target.name;
+                        target.name = newName;
+                        target.minutes = newMins;
+
+                        if (Array.isArray(state.specialPresets)) {
+                            const presetIdx = state.specialPresets.findIndex(function (p) {
+                                const pObj = normalizeSpecialPreset(p);
+                                return pObj && (pObj.name.toLowerCase() === oldName.toLowerCase() || pObj.name.toLowerCase() === newName.toLowerCase());
+                            });
+                            if (presetIdx !== -1) {
+                                state.specialPresets[presetIdx] = { name: newName, minutes: newMins };
+                            }
+                        }
+
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Elemento "' + newName + '" aggiornato (+' + newMins + ' min salvati).');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-save-custom-special-preset') {
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        const nameInp = document.getElementById('input-custom-preset-name');
+                        const minsInp = document.getElementById('input-custom-preset-minutes');
+                        const saveListChk = document.getElementById('chk-custom-preset-save-list');
+                        const elName = nameInp ? nameInp.value.trim() : '';
+                        const elMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!elName) return;
+
+                        if (!Array.isArray(selected.specialElements)) {
+                            selected.specialElements = [];
+                        }
+                        selected.specialElements.push({
+                            id: 'se-' + Date.now(),
+                            name: elName,
+                            minutes: elMins,
+                            active: true
+                        });
+
+                        if (saveListChk && saveListChk.checked) {
+                            if (!Array.isArray(state.specialPresets)) {
+                                state.specialPresets = [];
+                            }
+                            if (state.specialPresets.indexOf(elName) === -1) {
+                                state.specialPresets.push(elName);
+                            }
+                        }
+
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Nuovo elemento "' + elName + '" aggiunto (+' + elMins + ' min).');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-edit-special-element') {
+                        const selected = getSelectedMachine();
+                        if (!selected || !Array.isArray(selected.specialElements)) return;
+                        const elId = e.target.getAttribute('data-element-id');
+                        const target = selected.specialElements.find(function (x) { return x.id === elId; });
+                        const nameInp = document.getElementById('input-edit-special-name');
+                        const minsInp = document.getElementById('input-edit-special-minutes');
+                        const newName = nameInp ? nameInp.value.trim() : '';
+                        const newMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!target || !newName) return;
+
+                        target.name = newName;
+                        target.minutes = newMins;
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Elemento "' + newName + '" aggiornato.');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-edit-machine') {
+                        const mId = e.target.getAttribute('data-machine-id');
+                        const backToMes = e.target.getAttribute('data-return-mes') === '1';
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        if (!machine) return;
+
+                        const nameInput = document.getElementById('input-edit-machine-name');
+                        const newName = nameInput ? nameInput.value.trim() : '';
+                        if (newName) {
+                            machine.name = newName;
+                        }
+
+                        e.target.querySelectorAll('[data-edit-phase-id]').forEach(function (inp) {
+                            const pId = inp.getAttribute('data-edit-phase-id');
+                            machine.phases[pId] = Math.max(0, Math.round(Number(inp.value) || 0));
+                        });
+
+                        const pendingAnomInput = document.getElementById('input-edit-new-anomaly');
+                        const pendingAnomText = pendingAnomInput ? pendingAnomInput.value.trim() : '';
+                        if (pendingAnomText) {
+                            machine.anomalies.unshift({
+                                id: 'a-' + Date.now(),
+                                text: pendingAnomText,
+                                date: new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })
+                            });
+                        }
+
+                        saveState();
+                        renderAll();
+                        if (backToMes) {
+                            openPhasesMotorsListModal();
+                        } else {
+                            openMachinesModal();
+                        }
+                        showToast('Modifiche salvate per "' + machine.name + '".');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-add-phase') {
+                        const mId = e.target.getAttribute('data-motor-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        const input = document.getElementById('input-new-phase-name');
+                        const name = input ? input.value.trim() : '';
+                        if (!machine || !name) return;
+                        const machinePhases = getMachinePhases(machine);
+                        const newId = 'p-' + Date.now();
+                        machinePhases.push({ id: newId, name: name });
+                        machine.phases[newId] = 0;
+                        if (!machine.phaseNotes) machine.phaseNotes = {};
+                        machine.phaseNotes[newId] = '';
+                        if (!machine.coverVariants) machine.coverVariants = {};
+                        machine.coverVariants[newId] = { simple: 0, handles: 0 };
+                        saveState();
+                        renderAll();
+                        openPhasesModal(machine.id);
+                        showToast('Fase "' + name + '" aggiunta.');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-rename-single-phase') {
+                        const mId = e.target.getAttribute('data-motor-id');
+                        const pId = e.target.getAttribute('data-phase-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        const input = document.getElementById('input-rename-phase');
+                        const newName = input ? input.value.trim() : '';
+                        if (!machine || !pId || !newName) return;
+                        const machinePhases = getMachinePhases(machine);
+                        const phaseObj = machinePhases.find(function (p) { return p.id === pId; });
+                        if (phaseObj) {
+                            phaseObj.name = newName;
+                            saveState();
+                            renderAll();
+                            openPhasesModal(machine.id);
+                            showToast('Fase aggiornata.');
+                        }
+                        return;
+                    }
+
+                    if (e.target.id === 'form-save-phase-note') {
+                        const pId = e.target.getAttribute('data-phase-id');
+                        const selected = getSelectedMachine();
+                        const textarea = document.getElementById('textarea-phase-note');
+                        if (!selected || !pId || !textarea) return;
+                        if (!selected.phaseNotes) selected.phaseNotes = {};
+                        selected.phaseNotes[pId] = textarea.value.trim();
+                        saveState();
+                        renderAll();
+                        closeModal();
+                        showToast('Nota fase salvata.');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-add-anomaly') {
+                        const mId = e.target.getAttribute('data-machine-id');
+                        const machine = state.machines.find(function (m) { return m.id === mId; });
+                        const input = document.getElementById('input-new-anomaly');
+                        const text = input ? input.value.trim() : '';
+                        if (!machine || !text) return;
+                        machine.anomalies.unshift({
+                            id: 'a-' + Date.now(),
+                            text: text,
+                            date: new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })
+                        });
+                        saveState();
+                        renderAll();
+                        openAnomaliesModal(mId);
+                        showToast('Anomalia registrata.');
+                    }
+                });
+            }
+
+            window.addEventListener('resize', buildSideChains);
+
+            // Configurazione PWA (Manifest dinamico + Icona SVG DIVO + Service Worker Offline)
+            let deferredInstallPrompt = null;
+
+            function setupPwaMobileApp() {
+                try {
+                    const iconSvg =
+                        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+                        '<rect width="512" height="512" rx="110" fill="#050505"/>' +
+                        '<rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#E51C23" stroke-width="14"/>' +
+                        '<g transform="translate(56, 178) scale(1.54)" fill="none">' +
+                        '<path d="M 38 14 L 22 72" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round"/>' +
+                        '<path d="M 22 16 C 56 20, 96 32, 95 49 C 94 64, 52 67, 13 67" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '<path d="M 116 37 L 111 65" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round"/>' +
+                        '<ellipse cx="121" cy="21" rx="4.2" ry="2.7" transform="rotate(-24 121 21)" fill="#E51C23"/>' +
+                        '<path d="M 135 37 C 138 48, 143 61, 148 65 C 155 61, 169 44, 177 32" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '<path d="M 213 33 C 194 33, 183 45, 185 56 C 187 66, 204 67, 221 59 C 236 51, 237 34, 213 33 Z" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '<line x1="14" y1="81" x2="236" y2="81" stroke="#E51C23" stroke-width="3.5" stroke-linecap="round"/>' +
+                        '</g>' +
+                        '</svg>';
+                    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+                    const appleIconEl = document.getElementById('pwa-apple-icon');
+                    if (appleIconEl) {
+                        appleIconEl.href = iconUrl;
+                    }
+
+                    const manifestObj = {
+                        name: 'DIVO Produzione Paranchi',
+                        short_name: 'DIVO',
+                        description: 'Gestione tempi, fasi MES e anomalie paranchi DIVO',
+                        start_url: '.',
+                        display: 'standalone',
+                        orientation: 'portrait',
+                        background_color: '#050505',
+                        theme_color: '#050505',
+                        icons: [
+                            {
+                                src: iconUrl,
+                                sizes: '512x512',
+                                type: 'image/svg+xml',
+                                purpose: 'any maskable'
+                            }
+                        ]
+                    };
+
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestUrl = URL.createObjectURL(manifestBlob);
+                    const manifestLinkEl = document.getElementById('pwa-manifest-link');
+                    if (manifestLinkEl) {
+                        manifestLinkEl.href = manifestUrl;
+                    }
+
+                    // Registra Service Worker per uso offline se supportato dall'origine
+                    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                        const swCode =
+                            "const CACHE_NAME = 'divo-pwa-v1';" +
+                            "self.addEventListener('install', e => { self.skipWaiting(); });" +
+                            "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
+                            "self.addEventListener('fetch', e => {" +
+                            "  if (e.request.method !== 'GET') return;" +
+                            "  e.respondWith(fetch(e.request).then(res => {" +
+                            "    const clone = res.clone();" +
+                            "    caches.open(CACHE_NAME).then(c => c.put(e.request, clone)).catch(() => {});" +
+                            "    return res;" +
+                            "  }).catch(() => caches.match(e.request)));" +
+                            "});";
+                        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                        const swUrl = URL.createObjectURL(swBlob);
+                        navigator.serviceWorker.register(swUrl).catch(function () {});
+                    }
+                } catch (err) {
+                    // Ignora in ambienti sandbox
+                }
+            }
+
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            function triggerInstallApp() {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    deferredInstallPrompt.userChoice.finally(function () {
+                        deferredInstallPrompt = null;
+                    });
+                    return;
+                }
+
+                openModal(
+                    'Installa DIVO sul Cellulare',
+                    '<div class="space-y-3 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+                        '<p>Puoi trasformare questa pagina in una vera app con icona <strong>DIVO</strong> nella schermata Home del telefono:</p>' +
+                        '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1.5">' +
+                            '<div class="font-bold text-red-400">Su Android (Chrome / Samsung Internet):</div>' +
+                            '<p>1. Apri questo link nel browser del telefono (non dentro l\'anteprima della chat).</p>' +
+                            '<p>2. Tocca i <strong>3 puntini (⋮)</strong> in alto a destra.</p>' +
+                            '<p>3. Tocca <strong>"Installa app"</strong> oppure <strong>"Aggiungi a schermata Home"</strong>.</p>' +
+                        '</div>' +
+                        '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1.5">' +
+                            '<div class="font-bold text-red-400">Su iPhone / iPad (Safari):</div>' +
+                            '<p>1. Apri il link su <strong>Safari</strong>.</p>' +
+                            '<p>2. Tocca il pulsante <strong>Condividi</strong> in basso.</p>' +
+                            '<p>3. Scorri e tocca <strong>"Aggiungi alla schermata Home"</strong>.</p>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            window.onload = function () {
+                setupPwaMobileApp();
+                bindEvents();
+                setupDragAndLongPress();
+                renderAll();
+                updateStopwatchDisplay();
+            };
+        })();
+    </script>
 </body>
 </html>
+```
