@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="it" class="dark">
 <head>
@@ -28,103 +29,6 @@
 
         .divo-surface {
             background-color: #0d0d0f;
-        }
-
-        /* Splash screen 3 secondi con logo Divo rosso #E51C23, bagliore tenue sincronizzato e chiusura sicura */
-        #divo-splash-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background-color: #050505;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
-        }
-
-        #divo-splash-screen.divo-splash-fade {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        #divo-splash-screen.divo-splash-done {
-            display: none !important;
-            opacity: 0 !important;
-            visibility: hidden !important;
-            pointer-events: none !important;
-        }
-
-        .divo-splash-stage {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .divo-splash-glow {
-            position: absolute;
-            width: 300px;
-            height: 150px;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(229, 28, 35, 0.24) 0%, rgba(229, 28, 35, 0.08) 45%, rgba(229, 28, 35, 0) 75%);
-            filter: blur(16px);
-            opacity: 0;
-            transform: scale(0.92);
-            animation: divoSplashGlowSync 3000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            pointer-events: none;
-        }
-
-        .divo-splash-logo {
-            position: relative;
-            z-index: 2;
-            height: 5.5rem;
-            width: auto;
-            overflow: visible;
-            opacity: 0;
-            transform: scale(0.94);
-            filter: drop-shadow(0 0 8px rgba(229, 28, 35, 0.28));
-            animation: divoSplashLogoSync 3000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes divoSplashGlowSync {
-            0% {
-                opacity: 0;
-                transform: scale(0.92);
-            }
-            16% {
-                opacity: 0.85;
-                transform: scale(1);
-            }
-            78% {
-                opacity: 0.72;
-                transform: scale(1.04);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.06);
-            }
-        }
-
-        @keyframes divoSplashLogoSync {
-            0% {
-                opacity: 0;
-                transform: scale(0.94);
-            }
-            16% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            78% {
-                opacity: 1;
-                transform: scale(1.02);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.03);
-            }
         }
 
         /* Evidenziazione durante il trascinamento della scheda */
@@ -224,22 +128,6 @@
     </style>
 </head>
 <body class="min-h-screen bg-[#050505] text-zinc-100 flex flex-col">
-
-    <!-- SPLASH SCREEN AVVIO 3 SECONDI -->
-    <div id="divo-splash-screen" role="dialog" aria-label="Avvio DIVO">
-        <div class="divo-splash-stage">
-            <div class="divo-splash-glow" aria-hidden="true"></div>
-            <svg class="divo-splash-logo" viewBox="0 0 260 95" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Divo">
-                <path d="M 38 14 L 22 72" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round"/>
-                <path d="M 22 16 C 56 20, 96 32, 95 49 C 94 64, 52 67, 13 67" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M 116 37 L 111 65" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round"/>
-                <ellipse cx="121" cy="21" rx="4.2" ry="2.7" transform="rotate(-24 121 21)" fill="#E51C23"/>
-                <path d="M 135 37 C 138 48, 143 61, 148 65 C 155 61, 169 44, 177 32" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M 213 33 C 194 33, 183 45, 185 56 C 187 66, 204 67, 221 59 C 236 51, 237 34, 213 33 Z" stroke="#E51C23" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <line x1="14" y1="81" x2="202" y2="81" stroke="#E51C23" stroke-width="3.2" stroke-linecap="round"/>
-            </svg>
-        </div>
-    </div>
 
     <!-- INTESTAZIONE SCORREVOLE CON MENU LATERALE E TITOLO CENTRATO -->
     <header class="w-full divo-surface border-b border-zinc-800 sticky top-0 z-30">
@@ -495,132 +383,6 @@
     <script>
         (function () {
             'use strict';
-
-            // Motore audio Web Audio API per suono "Tin" prolungato con dissolvenza graduale
-            let divoAudioCtx = null;
-            let tinPlayedOnce = false;
-
-            function getAudioContext() {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return null;
-                if (!divoAudioCtx) {
-                    divoAudioCtx = new AudioCtx();
-                }
-                if (divoAudioCtx.state === 'suspended') {
-                    divoAudioCtx.resume().catch(function () {});
-                }
-                return divoAudioCtx;
-            }
-
-            function playLongTinFade() {
-                try {
-                    const ctx = getAudioContext();
-                    if (!ctx) return;
-                    if (ctx.state === 'suspended') {
-                        ctx.resume().then(function () {
-                            if (!tinPlayedOnce) {
-                                tinPlayedOnce = true;
-                                synthesizeTinFade(ctx);
-                            }
-                        }).catch(function () {});
-                        return;
-                    }
-                    if (!tinPlayedOnce) {
-                        tinPlayedOnce = true;
-                        synthesizeTinFade(ctx);
-                    }
-                } catch (err) {
-                    // Ignora errori audio su browser restrittivi
-                }
-            }
-
-            function synthesizeTinFade(ctx) {
-                const now = ctx.currentTime;
-                const duration = 2.4;
-
-                const mainGain = ctx.createGain();
-                mainGain.gain.setValueAtTime(0.0001, now);
-                mainGain.gain.linearRampToValueAtTime(0.24, now + 0.012);
-                mainGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-                mainGain.connect(ctx.destination);
-
-                const partials = [
-                    { freq: 2349.32, amp: 0.55 },
-                    { freq: 3520.00, amp: 0.32 },
-                    { freq: 4698.63, amp: 0.18 }
-                ];
-
-                partials.forEach(function (p) {
-                    const osc = ctx.createOscillator();
-                    const pGain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(p.freq, now);
-                    osc.frequency.exponentialRampToValueAtTime(p.freq * 0.992, now + duration);
-
-                    pGain.gain.setValueAtTime(0.0001, now);
-                    pGain.gain.linearRampToValueAtTime(p.amp, now + 0.008);
-                    pGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-                    osc.connect(pGain);
-                    pGain.connect(mainGain);
-
-                    osc.start(now);
-                    osc.stop(now + duration + 0.05);
-                });
-            }
-
-            function unlockAudioOnFirstGesture() {
-                const unlockHandler = function () {
-                    const ctx = getAudioContext();
-                    if (ctx && !tinPlayedOnce) {
-                        tinPlayedOnce = true;
-                        synthesizeTinFade(ctx);
-                    }
-                    document.removeEventListener('pointerdown', unlockHandler, true);
-                    document.removeEventListener('keydown', unlockHandler, true);
-                };
-                document.addEventListener('pointerdown', unlockHandler, true);
-                document.addEventListener('keydown', unlockHandler, true);
-            }
-
-            // Gestione splash screen 3 secondi con chiusura sicura
-            let splashFinished = false;
-            let splashFadeTimer = null;
-            let splashHardTimer = null;
-
-            function finishSplashScreen() {
-                if (splashFinished) return;
-                splashFinished = true;
-                clearTimeout(splashFadeTimer);
-                clearTimeout(splashHardTimer);
-                const splash = document.getElementById('divo-splash-screen');
-                if (!splash) return;
-                splash.classList.add('divo-splash-fade');
-                setTimeout(function () {
-                    splash.classList.add('divo-splash-done');
-                }, 460);
-            }
-
-            function initSplashScreen() {
-                const splash = document.getElementById('divo-splash-screen');
-                if (!splash) return;
-
-                unlockAudioOnFirstGesture();
-                playLongTinFade();
-
-                splash.addEventListener('click', function () {
-                    playLongTinFade();
-                    finishSplashScreen();
-                });
-
-                splashFadeTimer = setTimeout(function () {
-                    splash.classList.add('divo-splash-fade');
-                }, 2550);
-
-                splashHardTimer = setTimeout(function () {
-                    finishSplashScreen();
-                }, 3000);
-            }
 
             const STORAGE_KEY = 'divo_produzione_paranchi_v6';
 
@@ -2630,6 +2392,62 @@
                         return;
                     }
 
+                    if (e.target.id === 'form-save-custom-special-preset') {
+                        const selected = getSelectedMachine();
+                        if (!selected) return;
+                        const nameInp = document.getElementById('input-custom-preset-name');
+                        const minsInp = document.getElementById('input-custom-preset-minutes');
+                        const saveListChk = document.getElementById('chk-custom-preset-save-list');
+                        const elName = nameInp ? nameInp.value.trim() : '';
+                        const elMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!elName) return;
+
+                        if (!Array.isArray(selected.specialElements)) {
+                            selected.specialElements = [];
+                        }
+                        selected.specialElements.push({
+                            id: 'se-' + Date.now(),
+                            name: elName,
+                            minutes: elMins,
+                            active: true
+                        });
+
+                        if (saveListChk && saveListChk.checked) {
+                            if (!Array.isArray(state.specialPresets)) {
+                                state.specialPresets = [];
+                            }
+                            if (state.specialPresets.indexOf(elName) === -1) {
+                                state.specialPresets.push(elName);
+                            }
+                        }
+
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Nuovo elemento "' + elName + '" aggiunto (+' + elMins + ' min).');
+                        return;
+                    }
+
+                    if (e.target.id === 'form-edit-special-element') {
+                        const selected = getSelectedMachine();
+                        if (!selected || !Array.isArray(selected.specialElements)) return;
+                        const elId = e.target.getAttribute('data-element-id');
+                        const target = selected.specialElements.find(function (x) { return x.id === elId; });
+                        const nameInp = document.getElementById('input-edit-special-name');
+                        const minsInp = document.getElementById('input-edit-special-minutes');
+                        const newName = nameInp ? nameInp.value.trim() : '';
+                        const newMins = minsInp ? Math.max(0, Math.round(Number(minsInp.value) || 0)) : 0;
+                        if (!target || !newName) return;
+
+                        target.name = newName;
+                        target.minutes = newMins;
+                        saveState();
+                        renderAll();
+                        openTotalTimeDetailsModal();
+                        showToast('Elemento "' + newName + '" aggiornato.');
+                        return;
+                    }
+
                     if (e.target.id === 'form-edit-machine') {
                         const mId = e.target.getAttribute('data-machine-id');
                         const backToMes = e.target.getAttribute('data-return-mes') === '1';
@@ -2743,7 +2561,7 @@
 
             window.addEventListener('resize', buildSideChains);
 
-            // Configurazione PWA (Manifest dinamico + Icona SVG DIVO senza badge G + Service Worker Offline)
+            // Configurazione PWA (Manifest dinamico + Icona SVG DIVO + Service Worker Offline)
             let deferredInstallPrompt = null;
 
             function setupPwaMobileApp() {
@@ -2752,4 +2570,115 @@
                         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
                         '<rect width="512" height="512" rx="110" fill="#050505"/>' +
                         '<rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#E51C23" stroke-width="14"/>' +
-                        '<g transform="translate(56, 178
+                        '<g transform="translate(56, 178) scale(1.54)" fill="none">' +
+                        '<path d="M 38 14 L 22 72" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round"/>' +
+                        '<path d="M 22 16 C 56 20, 96 32, 95 49 C 94 64, 52 67, 13 67" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '<path d="M 116 37 L 111 65" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round"/>' +
+                        '<ellipse cx="121" cy="21" rx="4.2" ry="2.7" transform="rotate(-24 121 21)" fill="#E51C23"/>' +
+                        '<path d="M 135 37 C 138 48, 143 61, 148 65 C 155 61, 169 44, 177 32" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '<path d="M 213 33 C 194 33, 183 45, 185 56 C 187 66, 204 67, 221 59 C 236 51, 237 34, 213 33 Z" stroke="#E51C23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '<line x1="14" y1="81" x2="236" y2="81" stroke="#E51C23" stroke-width="3.5" stroke-linecap="round"/>' +
+                        '</g>' +
+                        '</svg>';
+                    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+                    const appleIconEl = document.getElementById('pwa-apple-icon');
+                    if (appleIconEl) {
+                        appleIconEl.href = iconUrl;
+                    }
+
+                    const manifestObj = {
+                        name: 'DIVO Produzione Paranchi',
+                        short_name: 'DIVO',
+                        description: 'Gestione tempi, fasi MES e anomalie paranchi DIVO',
+                        start_url: '.',
+                        display: 'standalone',
+                        orientation: 'portrait',
+                        background_color: '#050505',
+                        theme_color: '#050505',
+                        icons: [
+                            {
+                                src: iconUrl,
+                                sizes: '512x512',
+                                type: 'image/svg+xml',
+                                purpose: 'any maskable'
+                            }
+                        ]
+                    };
+
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestUrl = URL.createObjectURL(manifestBlob);
+                    const manifestLinkEl = document.getElementById('pwa-manifest-link');
+                    if (manifestLinkEl) {
+                        manifestLinkEl.href = manifestUrl;
+                    }
+
+                    // Registra Service Worker per uso offline se supportato dall'origine
+                    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                        const swCode =
+                            "const CACHE_NAME = 'divo-pwa-v1';" +
+                            "self.addEventListener('install', e => { self.skipWaiting(); });" +
+                            "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
+                            "self.addEventListener('fetch', e => {" +
+                            "  if (e.request.method !== 'GET') return;" +
+                            "  e.respondWith(fetch(e.request).then(res => {" +
+                            "    const clone = res.clone();" +
+                            "    caches.open(CACHE_NAME).then(c => c.put(e.request, clone)).catch(() => {});" +
+                            "    return res;" +
+                            "  }).catch(() => caches.match(e.request)));" +
+                            "});";
+                        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                        const swUrl = URL.createObjectURL(swBlob);
+                        navigator.serviceWorker.register(swUrl).catch(function () {});
+                    }
+                } catch (err) {
+                    // Ignora in ambienti sandbox
+                }
+            }
+
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            function triggerInstallApp() {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    deferredInstallPrompt.userChoice.finally(function () {
+                        deferredInstallPrompt = null;
+                    });
+                    return;
+                }
+
+                openModal(
+                    'Installa DIVO sul Cellulare',
+                    '<div class="space-y-3 text-xs sm:text-sm text-zinc-200 leading-relaxed">' +
+                        '<p>Puoi trasformare questa pagina in una vera app con icona <strong>DIVO</strong> nella schermata Home del telefono:</p>' +
+                        '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1.5">' +
+                            '<div class="font-bold text-red-400">Su Android (Chrome / Samsung Internet):</div>' +
+                            '<p>1. Apri questo link nel browser del telefono (non dentro l\'anteprima della chat).</p>' +
+                            '<p>2. Tocca i <strong>3 puntini (⋮)</strong> in alto a destra.</p>' +
+                            '<p>3. Tocca <strong>"Installa app"</strong> oppure <strong>"Aggiungi a schermata Home"</strong>.</p>' +
+                        '</div>' +
+                        '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1.5">' +
+                            '<div class="font-bold text-red-400">Su iPhone / iPad (Safari):</div>' +
+                            '<p>1. Apri il link su <strong>Safari</strong>.</p>' +
+                            '<p>2. Tocca il pulsante <strong>Condividi</strong> in basso.</p>' +
+                            '<p>3. Scorri e tocca <strong>"Aggiungi alla schermata Home"</strong>.</p>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            window.onload = function () {
+                setupPwaMobileApp();
+                bindEvents();
+                setupDragAndLongPress();
+                renderAll();
+                updateStopwatchDisplay();
+            };
+        })();
+    </script>
+</body>
+</html>
+```
